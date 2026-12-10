@@ -132,6 +132,10 @@
     "destination": "/home-tint/"
   },
   {
+    "source": "/articles/feed/",
+    "destination": "/feed/"
+  },
+  {
     "source": "/articles/formula-1-window-tint/",
     "destination": "/car-window-tint/"
   },
@@ -590,6 +594,10 @@
   {
     "source": "/car/car-wraps/3m-vehicle-wrap/",
     "destination": "/"
+  },
+  {
+    "source": "/comments/feed/",
+    "destination": "/feed/"
   },
   {
     "source": "/contact-a-store-archive/",

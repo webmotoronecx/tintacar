@@ -27,6 +27,7 @@ function knownRoutes(): Set<string> {
   return new Set([
     ...getAllPages().map((page) => page.path),
     "/articles/",
+    "/feed/",
     ...getArticleSummaries().map((article) => `/articles/${article.slug}/`),
     ...getStores().map((store) => `/store/${store.slug}/`),
   ]);
