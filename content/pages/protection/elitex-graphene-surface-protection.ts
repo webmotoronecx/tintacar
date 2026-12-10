@@ -6,7 +6,7 @@ const PROTECTS_AGAINST = "/protection-products/elitex-graphene-surface-protectio
 export const elitexGraphenePage: PageData = {
   path: "/protection-products/elitex-graphene-surface-protection/",
   seo: {
-    title: "EliteX +GrapheneCeramic Paint Protection - Tint a Car",
+    title: "EliteX +Graphene Ceramic Paint Protection - Tint a Car",
     description:
       "Advanced hydrophobic surface protection, EliteX +Graphene is extremely durable & gives a super gloss finish. Call 13TINT for a free quote!",
   },
