@@ -24,6 +24,18 @@
     "destination": "/articles/anti-theft-window-tint/"
   },
   {
+    "source": "/articles/articles-afterpay/",
+    "destination": "/articles/afterpay/"
+  },
+  {
+    "source": "/articles/articles-articles-who-tints-car-windows/",
+    "destination": "/articles/who-tints-car-windows/"
+  },
+  {
+    "source": "/articles/articles-who-tints-car-windows/",
+    "destination": "/articles/who-tints-car-windows/"
+  },
+  {
     "source": "/articles/auto-glass-and-tint/",
     "destination": "/car-window-tint/"
   },
@@ -46,6 +58,10 @@
   {
     "source": "/articles/bubbled-window-tint-removal/",
     "destination": "/articles/car-window-tint-film-removal/"
+  },
+  {
+    "source": "/articles/can-you-get-tinted-windows-for-house/",
+    "destination": "/articles/can-you-get-tinted-windows-for-houses/"
   },
   {
     "source": "/articles/car-leather-protection/",
@@ -264,12 +280,20 @@
     "destination": "/articles/mirrored-window-tint/"
   },
   {
+    "source": "/articles/mobile-car-window-tinting-brisbane/",
+    "destination": "/articles/car-window-tinting-brisbane/"
+  },
+  {
     "source": "/articles/mobile-car-window-tinting-gold-coast/",
     "destination": "/articles/car-window-tinting-gold-coast/"
   },
   {
     "source": "/articles/mobile-car-window-tinting-near-me/",
     "destination": "/articles/mobile-car-tinting/"
+  },
+  {
+    "source": "/articles/mobile-car-window-tinting-perth/",
+    "destination": "/articles/car-window-tinting-perth/"
   },
   {
     "source": "/articles/mobile-tint/",
@@ -368,6 +392,10 @@
     "destination": "/articles/best-ceramic-coat-car-paint-protection/"
   },
   {
+    "source": "/articles/window-film-diy__trashed/",
+    "destination": "/articles/window-film-diy/"
+  },
+  {
     "source": "/articles/window-film-to-see-out-but-not-in-one-way/",
     "destination": "/articles/window-film-see-out-but-not-in/"
   },
@@ -378,6 +406,10 @@
   {
     "source": "/articles/window-frosting/",
     "destination": "/home-tint/decorative-film/"
+  },
+  {
+    "source": "/articles/window-tint-prices/",
+    "destination": "/articles/sliding-glass-door-tint-prices/"
   },
   {
     "source": "/articles/window-tint-reviews/",
@@ -2412,12 +2444,212 @@
     "destination": "/contact-a-store/"
   },
   {
+    "source": "/store/ashmore/",
+    "destination": "/store/southport/"
+  },
+  {
+    "source": "/store/grovedale/",
+    "destination": "/store/geelong/"
+  },
+  {
     "source": "/store/horsham/",
     "destination": "/store/wimmera/"
   },
   {
     "source": "/store/moorebank/",
     "destination": "/store/liverpool/"
+  },
+  {
+    "source": "/store/ravenhall/",
+    "destination": "/store/caroline-springs/"
+  },
+  {
+    "source": "/store/tint-a-car-altona/",
+    "destination": "/store/altona/"
+  },
+  {
+    "source": "/store/tint-a-car-ballarat/",
+    "destination": "/store/ballarat/"
+  },
+  {
+    "source": "/store/tint-a-car-bundaberg/",
+    "destination": "/store/bundaberg/"
+  },
+  {
+    "source": "/store/tint-a-car-busselton/",
+    "destination": "/store/busselton/"
+  },
+  {
+    "source": "/store/tint-a-car-cairns/",
+    "destination": "/store/cairns/"
+  },
+  {
+    "source": "/store/tint-a-car-caloundra/",
+    "destination": "/store/caloundra/"
+  },
+  {
+    "source": "/store/tint-a-car-campbellfield/",
+    "destination": "/store/campbellfield/"
+  },
+  {
+    "source": "/store/tint-a-car-cannington/",
+    "destination": "/store/cannington/"
+  },
+  {
+    "source": "/store/tint-a-car-capalaba/",
+    "destination": "/store/capalaba/"
+  },
+  {
+    "source": "/store/tint-a-car-caroline-springs/",
+    "destination": "/store/caroline-springs/"
+  },
+  {
+    "source": "/store/tint-a-car-clarkson/",
+    "destination": "/store/clarkson/"
+  },
+  {
+    "source": "/store/tint-a-car-clovelly-park/",
+    "destination": "/store/clovelly-park/"
+  },
+  {
+    "source": "/store/tint-a-car-darwin/",
+    "destination": "/store/darwin/"
+  },
+  {
+    "source": "/store/tint-a-car-devonport/",
+    "destination": "/store/devonport/"
+  },
+  {
+    "source": "/store/tint-a-car-essendon/",
+    "destination": "/store/essendon/"
+  },
+  {
+    "source": "/store/tint-a-car-ferntree-gully/",
+    "destination": "/store/ferntree-gully/"
+  },
+  {
+    "source": "/store/tint-a-car-frankston/",
+    "destination": "/store/frankston/"
+  },
+  {
+    "source": "/store/tint-a-car-fremantle/",
+    "destination": "/store/fremantle/"
+  },
+  {
+    "source": "/store/tint-a-car-gawler/",
+    "destination": "/store/gawler/"
+  },
+  {
+    "source": "/store/tint-a-car-grovedale/",
+    "destination": "/store/geelong/"
+  },
+  {
+    "source": "/store/tint-a-car-hervey-bay/",
+    "destination": "/store/hervey-bay/"
+  },
+  {
+    "source": "/store/tint-a-car-hobart/",
+    "destination": "/store/hobart/"
+  },
+  {
+    "source": "/store/tint-a-car-holden-hill/",
+    "destination": "/store/holden-hill/"
+  },
+  {
+    "source": "/store/tint-a-car-hoppers-crossing/",
+    "destination": "/store/hoppers-crossing/"
+  },
+  {
+    "source": "/store/tint-a-car-kedron/",
+    "destination": "/store/kedron/"
+  },
+  {
+    "source": "/store/tint-a-car-launceston/",
+    "destination": "/store/launceston/"
+  },
+  {
+    "source": "/store/tint-a-car-liverpool/",
+    "destination": "/store/liverpool/"
+  },
+  {
+    "source": "/store/tint-a-car-mandurah/",
+    "destination": "/store/mandurah/"
+  },
+  {
+    "source": "/store/tint-a-car-maroochydore/",
+    "destination": "/store/maroochydore/"
+  },
+  {
+    "source": "/store/tint-a-car-melbourne-city/",
+    "destination": "/store/melbourne-city/"
+  },
+  {
+    "source": "/store/tint-a-car-mildura/",
+    "destination": "/store/mildura/"
+  },
+  {
+    "source": "/store/tint-a-car-morley/",
+    "destination": "/store/morley/"
+  },
+  {
+    "source": "/store/tint-a-car-noosa/",
+    "destination": "/store/noosa/"
+  },
+  {
+    "source": "/store/tint-a-car-northam/",
+    "destination": "/store/northam/"
+  },
+  {
+    "source": "/store/tint-a-car-pakenham/",
+    "destination": "/store/pakenham/"
+  },
+  {
+    "source": "/store/tint-a-car-perth-central/",
+    "destination": "/store/perth-central/"
+  },
+  {
+    "source": "/store/tint-a-car-port-adelaide/",
+    "destination": "/store/port-adelaide/"
+  },
+  {
+    "source": "/store/tint-a-car-preston/",
+    "destination": "/store/preston/"
+  },
+  {
+    "source": "/store/tint-a-car-ringwood/",
+    "destination": "/store/ringwood/"
+  },
+  {
+    "source": "/store/tint-a-car-salisbury/",
+    "destination": "/store/salisbury/"
+  },
+  {
+    "source": "/store/tint-a-car-southport/",
+    "destination": "/store/southport/"
+  },
+  {
+    "source": "/store/tint-a-car-sutherland/",
+    "destination": "/store/sutherland/"
+  },
+  {
+    "source": "/store/tint-a-car-toowoomba/",
+    "destination": "/store/toowoomba/"
+  },
+  {
+    "source": "/store/tint-a-car-townsville/",
+    "destination": "/store/townsville/"
+  },
+  {
+    "source": "/store/tint-a-car-wodonga/",
+    "destination": "/store/wodonga/"
+  },
+  {
+    "source": "/store/tint-a-car-wollongong/",
+    "destination": "/store/wollongong/"
+  },
+  {
+    "source": "/store/victoria-park/",
+    "destination": "/store/burswood/"
   },
   {
     "source": "/tac-online-survey-thank-you/",
