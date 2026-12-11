@@ -3,6 +3,7 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { ChevronDown, Menu, X } from "lucide-react";
+import { SearchForm } from "@/components/search/SearchForm";
 import { cn } from "@/lib/utils";
 import type { NavItem, NavLink } from "@/types/site";
 
@@ -68,6 +69,7 @@ export function MobileNav({ items, cta }: MobileNavProps) {
           isOpen ? "block" : "hidden",
         )}
       >
+        <SearchForm className="container-site pt-4 pb-2" />
         <ul className="container-site">
           {items.map((item) => {
             const subLinks = item.links ?? item.groups?.flatMap((g) => (g.href ? [{ label: g.label, href: g.href }, ...g.links] : g.links));

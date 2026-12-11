@@ -42,6 +42,17 @@ const nextConfig: NextConfig = {
       ...loadRedirects(),
     ];
   },
+  async rewrites() {
+    return {
+      // WordPress search URLs (/?s=term and /page/N/?s=term) open the search page, as on live
+      beforeFiles: [
+        { source: "/", has: [{ type: "query", key: "s" }], destination: "/search/" },
+        { source: "/page/:page(\\d+)/", has: [{ type: "query", key: "s" }], destination: "/search/?page=:page" },
+      ],
+    };
+  },
+  // The search page reads article files at request time
+  outputFileTracingIncludes: { "/search": ["./content/**/*.json"] },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
