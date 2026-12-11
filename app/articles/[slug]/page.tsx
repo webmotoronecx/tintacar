@@ -9,8 +9,9 @@ import { RichText } from "@/components/ui/RichText";
 import { Section } from "@/components/ui/Section";
 import { siteConfig } from "@/config/site.config";
 import { getArticle, getArticleCategory, getArticleSummaries } from "@/lib/articles";
-import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { pageJsonLd } from "@/lib/structured-data";
 import { formatDate } from "@/lib/utils";
+import type { Article, Seo } from "@/types/content";
 
 type ArticlePageProps = {
   params: Promise<{ slug: string }>;
@@ -22,21 +23,28 @@ export function generateStaticParams() {
   return getArticleSummaries().map((article) => ({ slug: article.slug }));
 }
 
+// Articles without their own SEO title or description fall back to the title and excerpt
+const articleSeo = (article: Article): Seo => ({
+  title: article.seo.title || `${article.title} - ${siteConfig.name}`,
+  description: article.seo.description || article.excerpt,
+});
+
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
   const { slug } = await params;
   const article = getArticle(slug);
   if (!article) return {};
 
   const path = `/articles/${article.slug}/`;
+  const seo = articleSeo(article);
   return {
-    title: { absolute: article.seo.title || `${article.title} - ${siteConfig.name}` },
-    description: article.seo.description || article.excerpt,
+    title: { absolute: seo.title },
+    description: seo.description,
     alternates: { canonical: path },
     openGraph: {
       type: "article",
       url: path,
       title: article.title,
-      description: article.seo.description || article.excerpt,
+      description: seo.description,
       publishedTime: article.date,
       modifiedTime: article.modified,
       ...(article.image ? { images: [{ url: article.image.src }] } : {}),
@@ -65,7 +73,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   return (
     <Section spacing="md">
       <JsonLd data={jsonLd} />
-      <JsonLd data={breadcrumbJsonLd([...categories.slice(0, 1).map((c) => ({ name: c.name, path: categoryPath(c.slug) })), { name: article.title }])} />
+      <JsonLd data={pageJsonLd(`/articles/${article.slug}/`, articleSeo(article), [...categories.slice(0, 1).map((c) => ({ name: c.name, path: categoryPath(c.slug) })), { name: article.title }])} />
       <h1 className="text-[28px] font-bold leading-tight text-heading md:text-[32px]">{article.title}</h1>
       <nav aria-label="Breadcrumb" className="mt-2 text-[13px]">
         <Link href="/" className="inline-block py-1 underline hover:text-brand">

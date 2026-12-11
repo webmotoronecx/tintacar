@@ -6,11 +6,11 @@ import { StoreReviews } from "@/components/stores/StoreReviews";
 import { Section } from "@/components/ui/Section";
 import { siteConfig } from "@/config/site.config";
 import { formatAddress, getStoreBySlug, getStores, quickQuoteUrl } from "@/lib/stores";
-import type { Store } from "@/types/content";
+import type { Seo, Store } from "@/types/content";
 import { openingHoursSpecification } from "@/lib/opening-hours";
 import { getStoreReviews } from "@/lib/store-reviews";
 import { getPageByPath } from "@/lib/pages";
-import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { pageJsonLd } from "@/lib/structured-data";
 
 type StorePageProps = {
   params: Promise<{ slug: string }>;
@@ -22,17 +22,23 @@ export function generateStaticParams() {
   return getStores().map((store) => ({ slug: store.slug }));
 }
 
+const storeSeo = (store: Store): Seo => ({
+  title: store.seo.title || `${store.name} - ${siteConfig.name}`,
+  // Some imported stores have no description, so fall back to one built from the store details
+  description:
+    store.seo.description ||
+    `${store.name} at ${formatAddress(store)}: window tinting for cars, homes and offices.${store.phone ? ` Call ${store.phone} for a quote.` : ""}`,
+});
+
 export async function generateMetadata({ params }: StorePageProps): Promise<Metadata> {
   const { slug } = await params;
   const store = getStoreBySlug(slug);
   if (!store) return {};
 
+  const seo = storeSeo(store);
   return {
-    title: { absolute: store.seo.title || `${store.name} - ${siteConfig.name}` },
-    // Some imported stores have no description, so fall back to one built from the store details
-    description:
-      store.seo.description ||
-      `${store.name} at ${formatAddress(store)}: window tinting for cars, homes and offices.${store.phone ? ` Call ${store.phone} for a quote.` : ""}`,
+    title: { absolute: seo.title },
+    description: seo.description,
     alternates: { canonical: `/store/${store.slug}/` },
   };
 }
@@ -73,7 +79,7 @@ export default async function StorePage({ params }: StorePageProps) {
   return (
     <>
       <JsonLd data={localBusinessJsonLd(store)} />
-      <JsonLd data={breadcrumbJsonLd(storeCrumbs(store))} />
+      <JsonLd data={pageJsonLd(`/store/${store.slug}/`, storeSeo(store), storeCrumbs(store))} />
       <Section spacing="md">
         <StoreDetails store={store} enquireHref={quickQuoteUrl(store)}>
           {reviews && <StoreReviews {...reviews} className="mt-10" />}

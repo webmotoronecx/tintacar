@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { SectionRenderer } from "@/components/sections/SectionRenderer";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getAllPages, getPageByPath, pageCrumbs, pageMetadata, pathToSegments } from "@/lib/pages";
-import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { pageJsonLd } from "@/lib/structured-data";
 
 type PageProps = {
   params: Promise<{ slug: string[] }>;
@@ -31,7 +31,7 @@ export default async function ContentPage({ params }: PageProps) {
 
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd(pageCrumbs(page))} />
+      <JsonLd data={pageJsonLd(page.path, page.seo, pageCrumbs(page))} />
       <SectionRenderer sections={page.sections} />
     </>
   );

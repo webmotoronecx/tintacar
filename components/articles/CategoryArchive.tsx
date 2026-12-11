@@ -5,17 +5,24 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Section } from "@/components/ui/Section";
 import { siteConfig } from "@/config/site.config";
 import { ARTICLES_PER_PAGE, categoryPageCount, getArticleCategory, getArticlesByCategory } from "@/lib/articles";
-import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { pageJsonLd } from "@/lib/structured-data";
+import type { Seo } from "@/types/content";
 
 export const categoryPath = (slug: string, page = 1) => `/articles/category/${slug}/${page > 1 ? `page/${page}/` : ""}`;
+
+const categorySeo = (name: string, page: number): Seo => ({
+  title: `${name} - ${siteConfig.name}${page > 1 ? ` - ${page}` : ""}`,
+  description: `${name} articles from ${siteConfig.name}.`,
+});
 
 // Same title and robots as the live archive (noindex; later pages also nofollow)
 export function categoryMetadata(slug: string, page: number): Metadata {
   const category = getArticleCategory(slug);
   if (!category) return {};
+  const seo = categorySeo(category.name, page);
   return {
-    title: { absolute: `${category.name} - ${siteConfig.name}${page > 1 ? ` - ${page}` : ""}` },
-    description: `${category.name} articles from ${siteConfig.name}.`,
+    title: { absolute: seo.title },
+    description: seo.description,
     alternates: { canonical: categoryPath(slug, page) },
     robots: { index: false, follow: page === 1 },
   };
@@ -30,7 +37,7 @@ export function CategoryArchive({ slug, page }: { slug: string; page: number }) 
 
   return (
     <Section spacing="md">
-      <JsonLd data={breadcrumbJsonLd([{ name: category.name }])} />
+      <JsonLd data={pageJsonLd(categoryPath(slug, page), categorySeo(category.name, page), [{ name: category.name }], "CollectionPage")} />
       <h1 className="mb-8 text-[28px] font-bold leading-tight text-heading md:text-[32px]">{category.name}</h1>
       <ArticleList articles={articles} />
       <Pagination page={page} pageCount={pageCount} hrefFor={(n) => categoryPath(slug, n)} />
