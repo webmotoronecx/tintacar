@@ -117,10 +117,10 @@ describe("articles", () => {
     const unnamed = summaries.flatMap((article) => article.categories).filter((slug) => !getArticleCategory(slug));
     expect(unnamed).toEqual([]);
     expect(categories).toHaveLength(13);
-    expect(getArticleCategory("home-window-tinting")?.count).toBe(133);
+    expect(getArticleCategory("home-window-tinting")?.count).toBe(132);
     expect(categoryPageCount("home-window-tinting")).toBe(14);
     expect(categoryPageCount("car-wraps")).toBe(1);
-    expect(summaries).toHaveLength(242);
+    expect(summaries).toHaveLength(234);
   });
 
   test("rejects unsafe slugs", () => {

@@ -48,6 +48,14 @@
     "destination": "/articles/frosted-bathroom-window/"
   },
   {
+    "source": "/articles/best-sun-control-film-for-cars/",
+    "destination": "/car-window-tint/ceramic-window-tint/"
+  },
+  {
+    "source": "/articles/best-vinyl-protectant-for-cars/",
+    "destination": "/protection-products/"
+  },
+  {
     "source": "/articles/best-window-film-for-day-night-privacy/",
     "destination": "/articles/best-window-film-for-day-and-night-privacy/"
   },
@@ -102,6 +110,10 @@
   {
     "source": "/articles/commercial-building-window-tinting-near-me/",
     "destination": "/articles/window-tinting-film-commercial-buildings/"
+  },
+  {
+    "source": "/articles/dark-window-tint-for-car/",
+    "destination": "/car-window-tint/darkest-legal-tint/"
   },
   {
     "source": "/articles/darkest-legal-car-window-tint-victoria/",
@@ -173,7 +185,7 @@
   },
   {
     "source": "/articles/how-much-does-ceramic-coating-cost-for-a-car/",
-    "destination": "/articles/how-much-is-it-to-ceramic-coat-your-car/"
+    "destination": "/articles/is-ceramic-coating-worth-it-in-australia/"
   },
   {
     "source": "/articles/how-much-does-tint-cost/",
@@ -186,6 +198,10 @@
   {
     "source": "/articles/how-much-does-window-tinting-cost/",
     "destination": "/articles/how-much-does-it-cost-to-tint-a-car/"
+  },
+  {
+    "source": "/articles/how-much-is-it-to-ceramic-coat-your-car/",
+    "destination": "/articles/is-ceramic-coating-worth-it-in-australia/"
   },
   {
     "source": "/articles/how-much-is-it-to-get-my-windows-tinted/",
@@ -201,7 +217,7 @@
   },
   {
     "source": "/articles/how-much-to-ceramic-coat-a-car/",
-    "destination": "/articles/how-much-is-it-to-ceramic-coat-your-car/"
+    "destination": "/articles/is-ceramic-coating-worth-it-in-australia/"
   },
   {
     "source": "/articles/how-much-to-tint-car-windows/",
@@ -214,6 +230,10 @@
   {
     "source": "/articles/how-much-to-tint-your-windows/",
     "destination": "/articles/how-much-does-it-cost-to-tint-a-car/"
+  },
+  {
+    "source": "/articles/how-to-apply-car-window-tint/",
+    "destination": "/articles/car-window-tint-installation-and-replacing-non-compliant-film/"
   },
   {
     "source": "/articles/how-to-apply-window-tint/",
@@ -260,6 +280,10 @@
     "destination": "/car-window-tint/"
   },
   {
+    "source": "/articles/legal-tint-nsw/",
+    "destination": "/articles/what-percent-is-the-darkest-tint/"
+  },
+  {
     "source": "/articles/limo-black-window-tint/",
     "destination": "/car-window-tint/darkest-legal-tint/"
   },
@@ -270,6 +294,10 @@
   {
     "source": "/articles/low-e-coating/",
     "destination": "/articles/low-e-window-film/"
+  },
+  {
+    "source": "/articles/metallic-window-tint/",
+    "destination": "/car-window-tint/"
   },
   {
     "source": "/articles/midnight-express-tint/",
@@ -426,6 +454,10 @@
   {
     "source": "/articles/window-tinting-film-for-commercial-buildings/",
     "destination": "/articles/window-tinting-film-commercial-buildings/"
+  },
+  {
+    "source": "/articles/window-tinting-penrith/",
+    "destination": "/contact-a-store/"
   },
   {
     "source": "/articles/window-uv-protection/",
