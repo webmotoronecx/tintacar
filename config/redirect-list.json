@@ -1164,6 +1164,10 @@
     "destination": "/"
   },
   {
+    "source": "/index.php",
+    "destination": "/"
+  },
+  {
     "source": "/join-us/",
     "destination": "/careers/"
   },
