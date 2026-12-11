@@ -2428,6 +2428,10 @@
     "destination": "/"
   },
   {
+    "source": "/page-sitemap.xml",
+    "destination": "/sitemap.xml"
+  },
+  {
     "source": "/paint-protection-film/",
     "destination": "/protection-products/paint-protection-film/"
   },
@@ -2464,6 +2468,10 @@
     "destination": "/car-window-tint/ceramic-window-tint/"
   },
   {
+    "source": "/post-sitemap.xml",
+    "destination": "/sitemap.xml"
+  },
+  {
     "source": "/privacy-policy/",
     "destination": "https://motoronegroup.com/privacy-policy/"
   },
@@ -2478,6 +2486,10 @@
   {
     "source": "/protection-products/elitex-shampoo/",
     "destination": "/car-care/"
+  },
+  {
+    "source": "/sitemap_index.xml",
+    "destination": "/sitemap.xml"
   },
   {
     "source": "/store-locator/",
@@ -2690,6 +2702,10 @@
   {
     "source": "/store/victoria-park/",
     "destination": "/store/burswood/"
+  },
+  {
+    "source": "/stores-sitemap.xml",
+    "destination": "/sitemap.xml"
   },
   {
     "source": "/tac-online-survey-thank-you/",
