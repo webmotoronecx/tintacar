@@ -2,6 +2,7 @@ import type { PageData } from "@/types/sections";
 
 export const homeTintGlarePage: PageData = {
   path: "/home-tint/glare/",
+  title: "Glare",
   seo: { title: "Reduce Glare with Home Tinting by Tint a Car", description: "With solar window film, you can reduce the glare coming through your home or office windows. See a difference in your power bills by calling us on 13TINT today!" },
   sections: [
     {

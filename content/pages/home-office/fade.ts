@@ -2,6 +2,7 @@ import type { PageData } from "@/types/sections";
 
 export const homeTintFadePage: PageData = {
   path: "/home-tint/fade/",
+  title: "Fade",
   seo: { title: "Avoid Fading Furniture with Home Tinting by Tint a Car", description: "Solar window film can help reduce fading furniture and floors & see a difference in your power bills. Contact your nearest store or call 13TINT today!" },
   sections: [
     {

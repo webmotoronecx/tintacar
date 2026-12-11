@@ -4,6 +4,7 @@ const FIND_A_STORE = { label: "Find a store", href: "/contact-a-store/", variant
 
 export const finevuDashcamsPage: PageData = {
   path: "/finevu-dashcams/",
+  title: "FineVu Dashcams",
   seo: {
     title: "FineVu Dash Cameras - Tint a Car",
     description: "Get the best out of your drive, with quality 4K recording from the FineVu Dashcam range. Call 13TINT or speak to your local store today!",

@@ -13,6 +13,7 @@ import {
 
 export const ceramicWindowTintPage: PageData = {
   path: "/car-window-tint/ceramic-window-tint/",
+  title: "Ceramic Window Tint",
   seo: {
     title: "Spectre Car Tint - Ceramic Technology - Tint a Car",
     description:

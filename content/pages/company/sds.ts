@@ -2,6 +2,7 @@ import type { PageData } from "@/types/sections";
 
 export const sdsPage: PageData = {
   path: "/sds/",
+  title: "SDS",
   seo: {
     title: "Safety Data Sheets (SDS) - Tint a Car",
     description:

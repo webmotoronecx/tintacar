@@ -2,6 +2,7 @@ import type { PageData } from "@/types/sections";
 
 export const homeTintPage: PageData = {
   path: "/home-tint/",
+  title: "Home Tint",
   seo: {
     title: "Home Tinting - Tint a Car",
     description:

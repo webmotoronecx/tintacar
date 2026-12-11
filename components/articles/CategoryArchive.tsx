@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticleList, Pagination } from "@/components/articles/ArticleList";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Section } from "@/components/ui/Section";
 import { siteConfig } from "@/config/site.config";
 import { ARTICLES_PER_PAGE, categoryPageCount, getArticleCategory, getArticlesByCategory } from "@/lib/articles";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 export const categoryPath = (slug: string, page = 1) => `/articles/category/${slug}/${page > 1 ? `page/${page}/` : ""}`;
 
@@ -28,6 +30,7 @@ export function CategoryArchive({ slug, page }: { slug: string; page: number }) 
 
   return (
     <Section spacing="md">
+      <JsonLd data={breadcrumbJsonLd([{ name: category.name }])} />
       <h1 className="mb-8 text-[28px] font-bold leading-tight text-heading md:text-[32px]">{category.name}</h1>
       <ArticleList articles={articles} />
       <Pagination page={page} pageCount={pageCount} hrefFor={(n) => categoryPath(slug, n)} />

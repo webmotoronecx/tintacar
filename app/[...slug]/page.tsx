@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SectionRenderer } from "@/components/sections/SectionRenderer";
-import { getAllPages, getPageByPath, pageMetadata, pathToSegments } from "@/lib/pages";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { getAllPages, getPageByPath, pageCrumbs, pageMetadata, pathToSegments } from "@/lib/pages";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 type PageProps = {
   params: Promise<{ slug: string[] }>;
@@ -27,5 +29,10 @@ export default async function ContentPage({ params }: PageProps) {
   const page = getPageByPath(slug.join("/"));
   if (!page) notFound();
 
-  return <SectionRenderer sections={page.sections} />;
+  return (
+    <>
+      <JsonLd data={breadcrumbJsonLd(pageCrumbs(page))} />
+      <SectionRenderer sections={page.sections} />
+    </>
+  );
 }

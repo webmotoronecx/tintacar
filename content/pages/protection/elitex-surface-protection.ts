@@ -3,6 +3,7 @@ import { FIND_STORE, interestFreeSections, neanyTestimonial } from "./shared";
 
 export const elitexSurfaceProtectionPage: PageData = {
   path: "/protection-products/elitex-surface-protection/",
+  title: "EliteX Surface Protection",
   seo: {
     title: "EliteX Ceramic Paint Protection - Tint a Car",
     description:

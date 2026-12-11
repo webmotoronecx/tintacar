@@ -3,6 +3,7 @@ import { buyNowPayLaterItem, hibaTestimonial, moneyBackItem, productIcons, warra
 
 export const sunroofFilmPage: PageData = {
   path: "/car-window-tint/sunroof-film/",
+  title: "Sunroof Film",
   seo: {
     title: "Sunroof Film",
     description:

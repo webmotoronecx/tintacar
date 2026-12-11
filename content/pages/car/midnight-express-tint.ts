@@ -3,6 +3,7 @@ import { arpansaItem, lifetimeWarrantyItem, moneyBackItem, productIcons } from "
 
 export const midnightExpressTintPage: PageData = {
   path: "/car-window-tint/midnight-express-tint/",
+  title: "Midnight Express Tint",
   seo: {
     title: "Midnight Express Window Tint - Tint a Car",
     description:

@@ -4,10 +4,12 @@ import { notFound } from "next/navigation";
 import { categoryPath } from "@/components/articles/CategoryArchive";
 import { QuoteCtaBox } from "@/components/articles/QuoteCtaBox";
 import { ZipLandingWidget } from "@/components/articles/ZipLandingWidget";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { RichText } from "@/components/ui/RichText";
 import { Section } from "@/components/ui/Section";
 import { siteConfig } from "@/config/site.config";
 import { getArticle, getArticleCategory, getArticleSummaries } from "@/lib/articles";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 import { formatDate } from "@/lib/utils";
 
 type ArticlePageProps = {
@@ -62,7 +64,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   return (
     <Section spacing="md">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <JsonLd data={jsonLd} />
+      <JsonLd data={breadcrumbJsonLd([...categories.slice(0, 1).map((c) => ({ name: c.name, path: categoryPath(c.slug) })), { name: article.title }])} />
       <h1 className="text-[28px] font-bold leading-tight text-heading md:text-[32px]">{article.title}</h1>
       <nav aria-label="Breadcrumb" className="mt-2 text-[13px]">
         <Link href="/" className="inline-block py-1 underline hover:text-brand">
@@ -84,7 +87,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         {categories.map((category, index) => (
           <span key={category.slug}>
             {index === 0 ? " · " : ", "}
-            <Link href={categoryPath(category.slug)} className="inline-block py-1 hover:text-brand">
+            <Link href={categoryPath(category.slug)} rel="category tag" className="inline-block py-1 hover:text-brand">
               {category.name}
             </Link>
           </span>

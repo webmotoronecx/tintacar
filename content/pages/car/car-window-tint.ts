@@ -5,6 +5,7 @@ const STORE = { label: "Find your nearest store", href: "/contact-a-store/" };
 
 export const carWindowTintPage: PageData = {
   path: "/car-window-tint/",
+  title: "Car Window Tint",
   seo: {
     title: "Car Tinting - Window Tinting - Tint a Car",
     description:

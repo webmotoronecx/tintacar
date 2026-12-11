@@ -5,6 +5,7 @@ const CERAMIC_LINK = '<a href="/protection-products/elitex-surface-protection/">
 
 export const carCarePage: PageData = {
   path: "/car-care/",
+  title: "Car Care",
   seo: {
     title: "Car Care – Maintain Your Product Warranty- Tint a Car",
     description: "What you need to maintain your product warranty! 11 essential steps for maintaining your vehicle.",

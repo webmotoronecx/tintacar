@@ -4,7 +4,9 @@ import { GoogleTagManager, GoogleTagManagerNoScript } from "@/components/analyti
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { TopBar } from "@/components/layout/TopBar";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/config/site.config";
+import { siteJsonLd } from "@/lib/structured-data";
 import "./globals.css";
 
 // Self-hosted (SIL OFL) so builds don't depend on Google Fonts being reachable
@@ -52,6 +54,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en-AU" className={`${sarabun.variable} ${lato.variable}`}>
       <body>
+        <JsonLd data={siteJsonLd()} />
         {siteConfig.analytics.gtmId && <GoogleTagManagerNoScript gtmId={siteConfig.analytics.gtmId} />}
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:px-4 focus:py-2">
           Skip to content

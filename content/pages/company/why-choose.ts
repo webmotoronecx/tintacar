@@ -2,6 +2,7 @@ import type { PageData } from "@/types/sections";
 
 export const whyChoosePage: PageData = {
   path: "/why-choose/",
+  title: "Why Choose Tint a Car",
   seo: {
     title: "Why Choose Tint a Car? - Tint a Car",
     description:

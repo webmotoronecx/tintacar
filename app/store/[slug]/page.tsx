@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { StoreDetails } from "@/components/stores/StoreDetails";
 import { StoreReviews } from "@/components/stores/StoreReviews";
 import { Section } from "@/components/ui/Section";
@@ -8,6 +9,8 @@ import { formatAddress, getStoreBySlug, getStores, quickQuoteUrl } from "@/lib/s
 import type { Store } from "@/types/content";
 import { openingHoursSpecification } from "@/lib/opening-hours";
 import { getStoreReviews } from "@/lib/store-reviews";
+import { getPageByPath } from "@/lib/pages";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 type StorePageProps = {
   params: Promise<{ slug: string }>;
@@ -55,6 +58,12 @@ function localBusinessJsonLd(store: Store) {
   };
 }
 
+// Stores sit under the store finder page (WordPress used a store category archive we don't have)
+function storeCrumbs(store: Store) {
+  const finder = getPageByPath("contact-a-store");
+  return [...(finder ? [{ name: finder.title, path: finder.path }] : []), { name: store.name }];
+}
+
 export default async function StorePage({ params }: StorePageProps) {
   const { slug } = await params;
   const store = getStoreBySlug(slug);
@@ -63,10 +72,8 @@ export default async function StorePage({ params }: StorePageProps) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd(store)).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd data={localBusinessJsonLd(store)} />
+      <JsonLd data={breadcrumbJsonLd(storeCrumbs(store))} />
       <Section spacing="md">
         <StoreDetails store={store} enquireHref={quickQuoteUrl(store)}>
           {reviews && <StoreReviews {...reviews} className="mt-10" />}

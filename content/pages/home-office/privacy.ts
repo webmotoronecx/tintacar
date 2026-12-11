@@ -2,6 +2,7 @@ import type { PageData } from "@/types/sections";
 
 export const homeTintPrivacyPage: PageData = {
   path: "/home-tint/privacy/",
+  title: "Privacy",
   seo: { title: "Privacy Films with Home Tinting by Tint a Car", description: "Privacy window film helps provide daytime privacy without losing your view! See a difference in your power bills. Contact your nearest store or call 13TINT!" },
   sections: [
     {

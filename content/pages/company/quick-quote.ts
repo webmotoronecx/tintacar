@@ -3,6 +3,7 @@ import type { PageData } from "@/types/sections";
 // Reached from each store's EMAIL button (?store_id=&id=); without a store it redirects to the store finder
 export const quickQuotePage: PageData = {
   path: "/quick-quote/",
+  title: "Quick Quote",
   excludeFromSitemap: true,
   seo: {
     title: "Get a Quick Quote - Tint a Car",

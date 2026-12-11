@@ -7,6 +7,7 @@ const whyList =
 
 export const careersPage: PageData = {
   path: "/careers/",
+  title: "Careers",
   seo: {
     title: "Careers - Tint a Car",
     description:

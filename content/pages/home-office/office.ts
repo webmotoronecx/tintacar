@@ -13,6 +13,7 @@ const productBlock = (block: Omit<MediaTextSection, "type" | "buttons" | "imageP
 
 export const officePage: PageData = {
   path: "/office/",
+  title: "Office",
   seo: {
     title: "Office Window Tinting with Tint a Home - Tint a Car",
     description:

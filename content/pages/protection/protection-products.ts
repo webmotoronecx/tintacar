@@ -3,6 +3,7 @@ import { FIND_STORE } from "./shared";
 
 export const protectionProductsPage: PageData = {
   path: "/protection-products/",
+  title: "Protection Products",
   seo: {
     title: "Car Protection - Exterior & Interior Surfaces - Tint a Car",
     description:

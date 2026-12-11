@@ -8,6 +8,7 @@ const FINEVU = "/finevu-dashcams/";
 
 export const electronicsPage: PageData = {
   path: "/electronics/",
+  title: "Electronics",
   seo: {
     title: "Electronics - Tint a Car",
     description:

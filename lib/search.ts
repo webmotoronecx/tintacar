@@ -1,4 +1,3 @@
-import { siteConfig } from "@/config/site.config";
 import { getArticle, getArticleSummaries } from "./articles";
 import { getAllPages } from "./pages";
 import { stripHtml } from "./utils";
@@ -34,9 +33,6 @@ function sectionText(value: unknown): string[] {
   return Object.entries(value).flatMap(([key, child]) => (TEXT_KEYS.has(key) ? textOf(child) : sectionText(child)));
 }
 
-const SITE_SUFFIX = ` - ${siteConfig.name}`;
-const pageTitle = (seoTitle: string) => (seoTitle.endsWith(SITE_SUFFIX) ? seoTitle.slice(0, -SITE_SUFFIX.length) : seoTitle);
-
 let index: IndexEntry[] | null = null;
 
 // Built once per server instance from the same content the pages render
@@ -44,17 +40,14 @@ function getIndex(): IndexEntry[] {
   if (index) return index;
   const pages = getAllPages()
     .filter((page) => !page.excludeFromSitemap)
-    .map((page): IndexEntry => {
-      const title = pageTitle(page.seo.title);
-      return {
-        title,
-        href: page.path,
-        excerpt: page.seo.description,
-        kind: "Page",
-        titleText: title.toLowerCase(),
-        bodyText: [page.seo.description, ...sectionText(page.sections)].join(" ").toLowerCase(),
-      };
-    });
+    .map((page): IndexEntry => ({
+      title: page.title,
+      href: page.path,
+      excerpt: page.seo.description,
+      kind: "Page",
+      titleText: page.title.toLowerCase(),
+      bodyText: [page.seo.description, ...sectionText(page.sections)].join(" ").toLowerCase(),
+    }));
   const articles = getArticleSummaries().map((summary): IndexEntry => ({
     title: summary.title,
     href: `/articles/${summary.slug}/`,

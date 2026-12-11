@@ -2,6 +2,7 @@ import type { PageData } from "@/types/sections";
 
 export const homeTintDecorativeFilmPage: PageData = {
   path: "/home-tint/decorative-film/",
+  title: "Decorative Film",
   seo: { title: "Decorative Films with Tint a Home - Tint a Car", description: "Enjoy the freedom of private personal spaces with frosted film or customised designs on your home or office. Contact your local Tint a Home store for a free quote!" },
   sections: [
     {

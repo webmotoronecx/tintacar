@@ -18,6 +18,7 @@ const faqItems = [
 
 export const blackPantherWindowTintPage: PageData = {
   path: "/car-window-tint/black-panther-window-tint/",
+  title: "Black Panther Window Tint",
   seo: {
     title: "Black Panther Car Tint - Ceramic Technology - Tint a Car",
     description:

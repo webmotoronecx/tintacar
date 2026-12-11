@@ -2,6 +2,7 @@ import type { PageData } from "@/types/sections";
 
 export const homeTintHeatPage: PageData = {
   path: "/home-tint/heat/",
+  title: "Heat",
   seo: { title: "Reduce Heat with Window Film from Tint a Home - Tint a Car", description: "With solar window film, your home or office stays cooler in the summer and cosier in winter. See a difference in your power bills by calling us on 13TINT today!" },
   sections: [
     {

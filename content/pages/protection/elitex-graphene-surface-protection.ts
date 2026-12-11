@@ -5,6 +5,7 @@ const PROTECTS_AGAINST = "/protection-products/elitex-graphene-surface-protectio
 
 export const elitexGraphenePage: PageData = {
   path: "/protection-products/elitex-graphene-surface-protection/",
+  title: "EliteX Graphene Surface Protection",
   seo: {
     title: "EliteX +Graphene Ceramic Paint Protection - Tint a Car",
     description:

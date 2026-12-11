@@ -62,6 +62,8 @@ export type SiteConfig = {
     legal: NavLink[];
   };
   socials: SocialLink[];
+  /** Every official profile, for Organization structured data; defaults to socials */
+  sameAs?: string[];
   analytics: AnalyticsConfig;
   /** Search engine ownership tokens rendered as meta tags */
   verification?: { google?: string };

@@ -2,6 +2,7 @@ import type { PageData } from "@/types/sections";
 
 export const qualityPolicyPage: PageData = {
   path: "/quality-policy/",
+  title: "Quality Policy",
   seo: {
     title: "Quality Policy - Tint a Car",
     description:

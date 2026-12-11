@@ -387,6 +387,8 @@ export type SectionType = Section["type"];
 export type PageData = {
   /** Route path with leading and trailing slash, e.g. "/home-tint/heat/" */
   path: string;
+  /** Page name for breadcrumbs and search results, as WordPress titled it */
+  title: string;
   seo: Seo & { image?: string };
   sections: Section[];
   /** Leave out of sitemap.xml, e.g. pages that only work with query parameters */

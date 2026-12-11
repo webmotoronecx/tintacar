@@ -4,6 +4,7 @@ const ENQUIRE = { label: "Enquire", href: "/contact-a-store/", variant: "outline
 
 export const extrasPage: PageData = {
   path: "/extras/",
+  title: "Extras",
   seo: {
     title: "Car Maintenance Products and Technology - Tint a Car",
     description: "Get extra products to look after your car, including window tint cleaner, a dash camera and headlight restoration. Call 13TINT for a quote.",

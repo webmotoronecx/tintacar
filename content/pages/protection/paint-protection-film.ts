@@ -3,6 +3,7 @@ import { FIND_STORE, interestFreeSections, neanyTestimonial } from "./shared";
 
 export const paintProtectionFilmPage: PageData = {
   path: "/protection-products/paint-protection-film/",
+  title: "Paint Protection Wrap by Elite X",
   seo: {
     title: "Elite X Paint Protection Film (PPF) - Manufactured by LLumar - Tint a Car",
     description:

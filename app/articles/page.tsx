@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArticleGrid } from "@/components/articles/ArticleGrid";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { articlesIndex } from "@/content/articles-index";
 import { getArticlesByGroup } from "@/lib/articles";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: { absolute: articlesIndex.seo.title },
@@ -16,6 +18,7 @@ export const metadata: Metadata = {
 export default function ArticlesPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: articlesIndex.title }])} />
       <Section spacing="md">
         <SectionHeading title={articlesIndex.title} as="h1" divider={false} />
         <p className="mt-4 leading-6">{articlesIndex.intro}</p>

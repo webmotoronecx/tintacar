@@ -3,6 +3,7 @@ import { googleReviews } from "@/content/reviews";
 
 export const homePage: PageData = {
   path: "/",
+  title: "Home",
   seo: {
     title: "Window Tinting for Car, Home & Office - Tint a Car",
     description:

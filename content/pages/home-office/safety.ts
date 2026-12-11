@@ -2,6 +2,7 @@ import type { PageData } from "@/types/sections";
 
 export const homeTintSafetyPage: PageData = {
   path: "/home-tint/safety/",
+  title: "Safety Window Film",
   seo: { title: "Safety Window Film with Home Tinting by Tint a Car", description: "Our safety window films help prevent break-ins & keeps your family safe. Find out more by contacting your nearest store & get a free measure & quote!" },
   sections: [
     {

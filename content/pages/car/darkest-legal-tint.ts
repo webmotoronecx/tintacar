@@ -3,6 +3,7 @@ import { arpansaItem, buyNowPayLaterItem, lifetimeWarrantyItem, moneyBackItem, p
 
 export const darkestLegalTintPage: PageData = {
   path: "/car-window-tint/darkest-legal-tint/",
+  title: "Darkest Legal Tint",
   seo: {
     title: "Octane Window Tint - Darkest Legal Tint - Tint a Car",
     description:

@@ -111,6 +111,14 @@ export const siteConfig: SiteConfig = {
     { platform: "facebook", href: "https://www.facebook.com/TintACarAus/" },
     { platform: "instagram", href: "https://www.instagram.com/tintacar/" },
   ],
+  // Profiles the WordPress site listed in its Organization structured data
+  sameAs: [
+    "https://www.facebook.com/TintACarAus/",
+    "https://twitter.com/13tint",
+    "https://www.instagram.com/tintacar/",
+    "https://www.youtube.com/channel/UC0zL3uOimSDGEtMlTSiZMIA",
+    "https://www.linkedin.com/company/tint-a-car/",
+  ],
   // Same GTM container as the WordPress site: GA4 G-2KLYFZFFKH, Google Ads AW-983093299, Bing UET, Meta Pixel, Clarity
   analytics: {
     gtmId: "GTM-MM6K7BK",
