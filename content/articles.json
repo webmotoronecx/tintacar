@@ -499,7 +499,7 @@
   },
   {
     "slug": "car-tinting-adelaide",
-    "title": "Car Window Tinting Adelaide",
+    "title": "Car Tinting Adelaide",
     "excerpt": "Not all car tints are made equal The fact that car window tinting has many benefits is something that almost all car owners are aware of; but how exactly do you differentiate between the many car tinting providers available? Ask a friend? Take a wild guess assuming that all car tints are the same? You…",
     "date": "2020-02-06T11:36:29",
     "group": "car",
@@ -765,9 +765,9 @@
     "title": "Marine Window Tinting",
     "excerpt": "Picking the best window tint film for cars can be a hard step to make, and we at Tint a Car understand that. However, picking the best auto window tint film is only a part of the decision of which car tint to pick – tint shade, protection, quality and professional installation all play equal…",
     "date": "2023-06-19T09:41:06",
-    "group": "car",
+    "group": "home",
     "categories": [
-      "car-window-tinting"
+      "solar-window-film"
     ]
   },
   {
@@ -1271,9 +1271,11 @@
     "title": "Houseboat Window Tinting",
     "excerpt": "Picking the best window tint film for cars can be a hard step to make, and we at Tint a Car understand that. However, picking the best auto window tint film is only a part of the decision of which car tint to pick – tint shade, protection, quality and professional installation all play equal…",
     "date": "2023-06-19T09:33:23",
-    "group": "car",
+    "group": "home",
     "categories": [
-      "car-window-tinting"
+      "privacy-window-film",
+      "safety-window-film",
+      "security-window-film"
     ]
   },
   {
@@ -1715,9 +1717,9 @@
     "title": "Boat Window Tinting",
     "excerpt": "Picking the best window tint film for cars can be a hard step to make, and we at Tint a Car understand that. However, picking the best auto window tint film is only a part of the decision of which car tint to pick – tint shade, protection, quality and professional installation all play equal…",
     "date": "2023-06-19T09:45:06",
-    "group": "car",
+    "group": "home",
     "categories": [
-      "car-window-tinting"
+      "solar-window-film"
     ]
   },
   {
@@ -1818,9 +1820,11 @@
     "title": "Caravan Window Tinting",
     "excerpt": "Picking the best window tint film for cars can be a hard step to make, and we at Tint a Car understand that. However, picking the best auto window tint film is only a part of the decision of which car tint to pick – tint shade, protection, quality and professional installation all play equal…",
     "date": "2023-06-19T09:28:42",
-    "group": "car",
+    "group": "home",
     "categories": [
-      "car-window-tinting"
+      "privacy-window-film",
+      "safety-window-film",
+      "security-window-film"
     ]
   },
   {
@@ -3136,22 +3140,14 @@
   {
     "slug": "best-window-film-for-day-and-night-privacy",
     "title": "Best Window Film for Day & Night Privacy",
-    "excerpt": "In this article, we provide you with information on the best window film options we offer for privacy. Tint a Home is Australia’s most trusted home tinting specialist, providing tinting solutions in…",
+    "excerpt": "Achieving reliable visual privacy through residential windows requires understanding how different window film technologies interact with changing daylight and interior lighting conditions. Expansive glass windows, French doors, and sliding patio entries flood modern Australian homes with natural illumination, but they can also leave private living spaces exposed to neighbouring properties, street footpaths, and passersby. While…",
     "date": "2020-04-29T10:52:48",
     "group": "home",
     "categories": [
-      "decorative-window-film",
-      "frosted-window-film",
       "home-window-tinting",
       "house-window-tinting",
       "privacy-window-film"
-    ],
-    "image": {
-      "src": "/images/articles/patterned-window-film1_350x225.png",
-      "alt": "Patterned Privacy Window Film In The Bathroom",
-      "width": 350,
-      "height": 225
-    }
+    ]
   },
   {
     "slug": "window-film-suppliers",
