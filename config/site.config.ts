@@ -43,6 +43,7 @@ export const siteConfig: SiteConfig = {
           href: "/protection-products/",
           links: [
             { label: "EliteX Graphene Surface Protection", href: "/protection-products/elitex-graphene-surface-protection/" },
+            { label: "EliteX Surface Protection", href: "/protection-products/elitex-surface-protection/" },
             { label: "Paint Protection Film", href: "/protection-products/paint-protection-film/" },
             { label: "Car Care", href: "/car-care/" },
             { label: "Sunroof Protection Film", href: "/car-window-tint/sunroof-film/" },
