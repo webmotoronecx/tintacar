@@ -36,6 +36,9 @@ const nextConfig: NextConfig = {
       // WordPress archive URLs: page 1 lives at the category root, and author archives go to the article index
       { source: "/articles/category/:category/page/1/", destination: "/articles/category/:category/", statusCode: 301 },
       { source: "/articles/author/:author/", destination: "/articles/", statusCode: 301 },
+      // Tag and paged index archives (noindex on live) have no page here, so they go to the article index too
+      { source: "/articles/tag/:path+/", destination: "/articles/", statusCode: 301 },
+      { source: "/articles/page/:page(\\d+)/", destination: "/articles/", statusCode: 301 },
       ...loadRedirects(),
     ];
   },
