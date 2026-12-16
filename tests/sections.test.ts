@@ -22,13 +22,15 @@ describe("section screens", () => {
     );
   });
 
-  // Live shows the sunroof bundle straight after the comparison table on desktop, and Elite X on smaller screens only
+  // Live shows the comparison table and sunroof bundle on desktop only, and Elite X on smaller screens only
   test("car window tint banners follow the live page", () => {
     const { sections } = carWindowTintPage;
     const banner = (href: string) => sections.findIndex((section) => section.type === "imageBanner" && section.href === href);
     const sunroof = banner("/car-window-tint/sunroof-film/");
+    const table = sections.findIndex((section) => section.type === "comparisonTable");
 
-    expect(sunroof).toBe(sections.findIndex((section) => section.type === "comparisonTable") + 1);
+    expect(sections[table].showOn).toBe("desktop");
+    expect(sunroof).toBe(table + 1);
     expect(sections[sunroof].showOn).toBe("desktop");
     expect(sections[banner("/protection-products/elitex-graphene-surface-protection/")].showOn).toBe("mobile");
     expect(sections.filter((section) => section.type === "heroBanner")).toEqual([]);

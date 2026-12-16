@@ -59,6 +59,7 @@ export const carWindowTintPage: PageData = {
     },
     {
       type: "comparisonTable",
+      showOn: "desktop",
       title: "Compare the differences between our car window tints.",
       rowHeader: "Feature",
       buttonLabel: "Learn more",
