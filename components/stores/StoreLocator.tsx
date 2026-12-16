@@ -39,7 +39,8 @@ type StoreLocatorProps = {
 };
 
 const SAVED_ORIGIN_KEY = "store-finder-origin";
-const selectClass = "w-full rounded-full border border-line bg-white px-3 py-2 text-[13px] outline-none focus:border-brand disabled:opacity-50";
+// Fields are 16px on phones: iPhone Safari zooms the page into any smaller field when it is tapped
+const selectClass = "w-full rounded-full border border-line bg-white px-3 py-2 text-[16px] outline-none focus:border-brand disabled:opacity-50 nav:text-[13px]";
 
 const GEO_MESSAGES: Record<GeoStatus, string> = {
   idle: "",
@@ -175,7 +176,7 @@ export function StoreLocator({ stores, brandName, region, categories, mapsApiKey
                     setSelectedSlug(null);
                   }}
                   placeholder="Suburb, postcode or state"
-                  className="w-full rounded-full border border-line py-2.5 pr-4 pl-9 text-[14px] outline-none focus:border-brand"
+                  className="w-full rounded-full border border-line py-2.5 pr-4 pl-9 text-[16px] outline-none placeholder:text-[14px] focus:border-brand nav:text-[14px]"
                 />
               </div>
             </>

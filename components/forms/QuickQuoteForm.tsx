@@ -27,7 +27,8 @@ type QuickQuoteFormProps = {
 type Grecaptcha = { ready(callback: () => void): void; execute(siteKey: string, options: { action: string }): Promise<string> };
 
 const subscribeNoop = () => () => undefined;
-const inputClass = "w-full bg-mist px-5 py-3 text-[14px] text-ink outline-none placeholder:text-[#8a8a8a] focus:ring-2 focus:ring-brand";
+// 16px on phones: iPhone Safari zooms the page into any smaller field when it is tapped
+const inputClass = "w-full bg-mist px-5 py-3 text-[16px] text-ink outline-none placeholder:text-[#8a8a8a] focus:ring-2 focus:ring-brand nav:text-[14px]";
 const labelClass = "mb-2 block text-[14px] text-ink";
 
 // Store chosen through the Quick Quote link (?id= or ?store_id=), read without a hydration mismatch
@@ -171,7 +172,7 @@ export function QuickQuoteForm({
               onChange={(e) => setInterestValue(e.target.value)}
               aria-invalid={Boolean(errors.interest)}
               aria-describedby={describe("interest")}
-              className="w-full rounded-[3px] border border-[#cccccc] bg-white px-3 py-3 text-[14px] text-ink outline-none focus:ring-2 focus:ring-brand"
+              className="w-full rounded-[3px] border border-[#cccccc] bg-white px-3 py-3 text-[16px] text-ink outline-none focus:ring-2 focus:ring-brand nav:text-[14px]"
             >
               <option value="">—Please choose an option—</option>
               {interests.map((item) => (

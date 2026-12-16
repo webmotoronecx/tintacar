@@ -19,7 +19,7 @@ export function SearchForm({ defaultValue = "", placeholder = "Search …", clas
           required
           defaultValue={defaultValue}
           placeholder={placeholder}
-          className="w-full rounded-l-[3px] border border-r-0 border-[#cccccc] bg-white px-3 py-3 text-[14px] text-ink outline-none focus:ring-2 focus:ring-brand"
+          className="w-full rounded-l-[3px] border border-r-0 border-[#cccccc] bg-white px-3 py-3 text-[16px] text-ink outline-none focus:ring-2 focus:ring-brand nav:text-[14px]"
         />
       </label>
       <button type="submit" aria-label="Search" className="flex w-12 items-center justify-center rounded-r-[3px] bg-brand text-white hover:opacity-90">

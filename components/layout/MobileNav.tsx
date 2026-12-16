@@ -30,7 +30,14 @@ function SubLinks({ links, onNavigate }: { links: NavLink[]; onNavigate: () => v
 export function MobileNav({ items, cta }: MobileNavProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [menuTop, setMenuTop] = useState(0);
   const toggleRef = useRef<HTMLButtonElement>(null);
+
+  // The menu hangs below the header, which sits lower while the top bar is still on screen
+  const toggle = () => {
+    if (!isOpen) setMenuTop(toggleRef.current?.offsetParent?.getBoundingClientRect().bottom ?? 0);
+    setIsOpen((open) => !open);
+  };
 
   // Close the drawer after a link is followed
   const close = () => {
@@ -52,7 +59,7 @@ export function MobileNav({ items, cta }: MobileNavProps) {
       <button
         ref={toggleRef}
         type="button"
-        onClick={() => setIsOpen((open) => !open)}
+        onClick={toggle}
         aria-expanded={isOpen}
         aria-controls="mobile-menu"
         aria-label={isOpen ? "Close menu" : "Open menu"}
@@ -64,8 +71,10 @@ export function MobileNav({ items, cta }: MobileNavProps) {
       <nav
         id="mobile-menu"
         aria-label="Mobile navigation"
+        // Fits the visible screen as phone toolbars show and hide; the class is the fallback for older browsers
+        style={{ maxHeight: `calc(100dvh - ${menuTop}px)` }}
         className={cn(
-          "absolute inset-x-0 top-full z-40 max-h-[calc(100vh-72px)] overflow-y-auto border-t border-line bg-white shadow-lg",
+          "absolute inset-x-0 top-full z-40 max-h-[calc(100vh-72px)] overflow-y-auto overscroll-contain border-t border-line bg-white shadow-lg",
           isOpen ? "block" : "hidden",
         )}
       >
