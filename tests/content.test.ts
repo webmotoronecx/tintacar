@@ -8,6 +8,7 @@ import { categoryPageCount, getArticle, getArticleCategories, getArticleCategory
 import { getAllPages } from "@/lib/pages";
 import { getStoreReviews, storeReviewSlugs } from "@/lib/store-reviews";
 import { directionsUrl, formatAddress, getStoreBySlug, getStores, mapEmbedUrl } from "@/lib/stores";
+import oldMediaUrls from "./fixtures/old-media-urls.json";
 
 const PUBLIC_DIR = path.join(process.cwd(), "public");
 
@@ -206,5 +207,12 @@ describe("redirects", () => {
       .map((r) => r.destination)
       .filter((d) => d.startsWith("/") && !routes.has(d.split("?")[0]) && !isPublicFile(d));
     expect([...new Set(missing)]).toEqual([]);
+  });
+
+  // Every PDF in the WordPress media library and every image on live pages, at its old address
+  test("old WordPress media URLs load or redirect to a hosted file", () => {
+    const destinations = new Map(redirects.map((r) => [r.source, r.destination]));
+    const broken = oldMediaUrls.filter((url) => !isPublicFile(url) && !isPublicFile(destinations.get(url) ?? ""));
+    expect(broken).toEqual([]);
   });
 });
