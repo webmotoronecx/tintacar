@@ -52,7 +52,7 @@ export function StoreDetails({ store, enquireHref, enquireLabel = "Enquire now",
 
       <div className="mt-6 grid gap-8 md:grid-cols-2 lg:grid-cols-[1fr_1fr_2fr]">
         <section aria-labelledby="store-services" className="lg:border-r lg:border-line lg:pr-6">
-          <h2 id="store-services" className="text-[18px] font-semibold text-brand">
+          <h2 id="store-services" className="text-[19px] font-bold text-brand">
             Services at {store.name}
           </h2>
           {store.services.map((group) => (
@@ -68,7 +68,7 @@ export function StoreDetails({ store, enquireHref, enquireLabel = "Enquire now",
         </section>
 
         <section aria-labelledby="store-hours">
-          <h2 id="store-hours" className="text-[18px] font-semibold text-brand">
+          <h2 id="store-hours" className="text-[19px] font-bold text-brand">
             Business Hours:
           </h2>
           <ul className="mt-3 space-y-1">

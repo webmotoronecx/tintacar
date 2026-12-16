@@ -55,7 +55,7 @@ export function Pagination({ page, pageCount, hrefFor }: PaginationProps) {
       )}
       {pages.map((n) =>
         n === page ? (
-          <span key={n} aria-current="page" className={cn(pill, "border-brand bg-brand text-white")}>
+          <span key={n} aria-current="page" className={cn(pill, "border-brand bg-brand text-ink")}>
             {n}
           </span>
         ) : (

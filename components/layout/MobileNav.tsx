@@ -101,7 +101,7 @@ export function MobileNav({ items, cta }: MobileNavProps) {
             <Link
               href={cta.href}
               onClick={close}
-              className="block rounded-full bg-brand px-6 py-3 text-center text-[13px] font-bold uppercase text-white"
+              className="block rounded-full bg-brand px-6 py-3 text-center text-[13px] font-bold uppercase text-ink"
             >
               {cta.label}
             </Link>

@@ -253,10 +253,11 @@ export function StoreLocator({ stores, brandName, region, categories, mapsApiKey
                 type="button"
                 onClick={() => setSelectedSlug(store.slug)}
                 aria-pressed={selected?.slug === store.slug}
-                className={cn("mb-1 block w-full text-left", selected?.slug === store.slug && "text-brand")}
+                className="mb-1 block w-full text-left"
               >
                 <span className="flex items-start justify-between gap-2">
-                  <span className="store-location font-heading text-[16px] font-bold leading-snug">{store.name}</span>
+                  {/* Gold underline, not gold text: 16px gold on white is under 4.5:1 */}
+                  <span className={cn("store-location font-heading text-[16px] font-bold leading-snug", selected?.slug === store.slug && "underline decoration-brand decoration-2 underline-offset-4")}>{store.name}</span>
                   {store.distance !== undefined && <span className="shrink-0 text-[12px] text-muted">{store.distance.toFixed(1)} km</span>}
                 </span>
                 <span className="mt-1 flex gap-1.5 text-[13px] leading-5 text-ink">

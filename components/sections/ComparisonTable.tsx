@@ -9,7 +9,7 @@ type ComparisonTableProps = Omit<ComparisonTableSection, "type">;
 // Feature-by-product table; one column can be highlighted in the brand colour
 export function ComparisonTable({ id, background, spacing = "md", title, rowHeader, columns, rows, buttonLabel = "Learn more" }: ComparisonTableProps) {
   const cellBase = "px-3 py-3 text-[13px] leading-5 md:px-4";
-  const highlightCell = "bg-brand text-white border-b border-white/20";
+  const highlightCell = "bg-brand text-ink border-b border-white/20";
   // Feature names stay pinned while the product columns scroll on small screens
   const stickyCell = "sticky left-0 z-10 shadow-[1px_0_0_var(--color-line)] md:static md:shadow-none";
 

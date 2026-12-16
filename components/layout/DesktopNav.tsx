@@ -69,11 +69,12 @@ export function DesktopNav({ items }: DesktopNavProps) {
                 setDismissed(null);
               }}
             >
+              {/* Current section gets a gold underline: 13px gold text on white is under 4.5:1 */}
               <Link
                 href={item.href}
                 className={cn(
-                  "flex items-center gap-1.5 py-[34px] text-[13px] font-bold uppercase leading-6 transition-colors hover:text-brand",
-                  active ? "text-brand" : "text-ink",
+                  "flex items-center gap-1.5 py-[34px] text-[13px] font-bold uppercase leading-6 text-ink transition-colors hover:text-brand",
+                  active && "underline decoration-brand decoration-2 underline-offset-8",
                 )}
               >
                 {item.label}

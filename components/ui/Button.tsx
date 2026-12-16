@@ -6,13 +6,14 @@ export type ButtonVariant = "solid" | "outline" | "outline-light" | "outline-whi
 export type ButtonSize = "sm" | "md" | "lg";
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  solid: "border-brand bg-brand text-white hover:border-brand-dark hover:bg-brand-dark",
-  outline: "border-brand bg-transparent text-ink hover:bg-brand hover:text-white",
-  "outline-light": "border-brand bg-transparent text-white hover:bg-brand",
+  // Text on the brand gold is ink: white on gold falls short of 4.5:1
+  solid: "border-brand bg-brand text-ink hover:border-ink hover:bg-ink hover:text-white",
+  outline: "border-brand bg-transparent text-ink hover:bg-brand",
+  "outline-light": "border-brand bg-transparent text-white hover:bg-brand hover:text-ink",
   "outline-white": "border-white bg-transparent text-white hover:bg-white hover:text-ink",
   "outline-black": "border-black bg-transparent text-ink hover:bg-black hover:text-white",
   white: "border-white bg-white text-ink hover:border-ink hover:bg-ink hover:text-white",
-  muted: "border-transparent bg-[#e2e2e2] text-ink hover:bg-brand hover:text-white",
+  muted: "border-transparent bg-[#e2e2e2] text-ink hover:bg-brand",
 };
 
 const SIZES: Record<ButtonSize, string> = {
