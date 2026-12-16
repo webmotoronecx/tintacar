@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { GoogleTagManager, GoogleTagManagerNoScript } from "@/components/analytics/GoogleTagManager";
+import { BackToTop } from "@/components/layout/BackToTop";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { TopBar } from "@/components/layout/TopBar";
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header config={siteConfig} />
         <main id="main">{children}</main>
         <Footer config={siteConfig} />
+        <BackToTop />
         {siteConfig.analytics.gtmId && <GoogleTagManager gtmId={siteConfig.analytics.gtmId} hosts={siteConfig.analytics.hosts} />}
       </body>
     </html>
