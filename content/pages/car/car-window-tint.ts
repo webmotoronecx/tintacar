@@ -12,13 +12,7 @@ export const carWindowTintPage: PageData = {
       "Suitable for any lifestyle, our tinted films have the latest technology & best durability. Call 13TINT for a free quote, or contact your local store to learn more.",
   },
   sections: [
-    {
-      type: "heroBanner",
-      title: "Window Tinting for Car, Home & Office.",
-      hideTitle: true,
-      image: { src: `${IMG}/sunroof-bundle-hero.webp`, alt: "Complete your vehicle's glass protection. Bundle tint and Sunroof Protection Film and save $100.", width: 2100, height: 600 },
-      hideOnMobile: true,
-    },
+    { type: "heading", title: "Window Tinting for Car, Home & Office.", as: "h1", visuallyHidden: true },
     {
       type: "heading",
       as: "h2",
@@ -92,10 +86,16 @@ export const carWindowTintPage: PageData = {
     },
     {
       type: "imageBanner",
+      showOn: "desktop",
+      href: "/car-window-tint/sunroof-film/",
+      image: { src: `${IMG}/sunroof-bundle-hero.webp`, alt: "Complete your vehicle's glass protection. Bundle tint and Sunroof Protection Film and save $100.", width: 2100, height: 600 },
+    },
+    {
+      type: "imageBanner",
+      showOn: "mobile",
       title: "Discover the importance of Elite X +Graphene Infused Exterior and Interior Surface Protection for your car.",
       href: "/protection-products/elitex-graphene-surface-protection/",
-      image: { src: `${IMG}/elitex-banner.png`, alt: "Elite X - Ceramic + Graphene infused surface protection", width: 1498, height: 612 },
-      mobileImage: { src: `${IMG}/elitex-banner-mobile.png`, alt: "Elite X - Ceramic + Graphene infused surface protection", width: 1080, height: 1350 },
+      image: { src: `${IMG}/elitex-banner-mobile.png`, alt: "Elite X - Ceramic + Graphene infused surface protection", width: 1080, height: 1350 },
     },
     {
       type: "heading",

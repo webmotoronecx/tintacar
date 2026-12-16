@@ -97,6 +97,9 @@ function renderSection(section: Section) {
   }
 }
 
+// Same 992px split as the desktop navigation
+const SHOW_ON = { mobile: "nav:hidden", desktop: "hidden nav:block" };
+
 type SectionRendererProps = {
   sections: Section[];
 };
@@ -106,7 +109,9 @@ export function SectionRenderer({ sections }: SectionRendererProps) {
   return (
     <>
       {sections.map((section, index) => (
-        <Fragment key={`${section.type}-${index}`}>{renderSection(section)}</Fragment>
+        <Fragment key={`${section.type}-${index}`}>
+          {section.showOn ? <div className={SHOW_ON[section.showOn]}>{renderSection(section)}</div> : renderSection(section)}
+        </Fragment>
       ))}
     </>
   );

@@ -23,11 +23,13 @@ export type Review = {
   date?: string;
 };
 
-/** Shared by every section: anchor id, background and vertical spacing */
+/** Shared by every section: anchor id, background, vertical spacing and which screens show it */
 export type SectionBase = {
   id?: string;
   background?: SectionBackground;
   spacing?: SectionSpacing;
+  /** Phones and tablets only, or desktop only (992px+), like the live site's hidden-device columns */
+  showOn?: "mobile" | "desktop";
 };
 
 /** Full-bleed image banner; text baked into the image can stay as a hidden H1 */
@@ -38,8 +40,6 @@ export type HeroBannerSection = SectionBase & {
   title?: string;
   titleAs?: "h1" | "h2";
   hideTitle?: boolean;
-  /** Leave the banner out on phones, as some live pages do */
-  hideOnMobile?: boolean;
   subtitle?: string;
   buttons?: Cta[];
   minHeight?: "xs" | "sm" | "md" | "lg";
