@@ -18,6 +18,7 @@ export function MediaText({
   image,
   imageHref,
   imagePosition = "left",
+  imageSize = "fill",
   eyebrow,
   eyebrowColor,
   title,
@@ -32,16 +33,25 @@ export function MediaText({
   dividerColor,
 }: MediaTextProps) {
   const isLight = isDarkBackground(background);
+  const isNatural = imageSize === "natural";
   const picture = (
-    <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(min-width: 1024px) 570px, 100vw" className="h-auto w-full" />
+    <Image
+      src={image.src}
+      alt={image.alt}
+      width={image.width}
+      height={image.height}
+      sizes={isNatural ? undefined : "(min-width: 1024px) 570px, 100vw"}
+      className={isNatural ? "h-auto max-w-full" : "h-auto w-full"}
+    />
   );
+  const columns = !isNatural ? "lg:grid-cols-2" : imagePosition === "right" ? "lg:grid-cols-[minmax(0,1fr)_auto]" : "lg:grid-cols-[auto_minmax(0,1fr)]";
 
   return (
     <Section id={id} background={background} spacing={spacing} className={cn(decoration && "relative overflow-hidden")}>
       {decoration === "circle" && (
         <span aria-hidden="true" className="pointer-events-none absolute top-1/2 left-[45%] hidden aspect-square w-[max(1100px,62vw)] -translate-y-1/2 rounded-full bg-sky/80 lg:block" />
       )}
-      <div className="relative grid items-center gap-8 lg:grid-cols-2 lg:gap-[30px]">
+      <div className={cn("relative grid items-center gap-8 lg:gap-[30px]", columns)}>
         <div className={cn(imagePosition === "right" && "lg:order-2")}>
           {imageHref ? (
             <SmartLink href={imageHref} className="block hover:opacity-90">

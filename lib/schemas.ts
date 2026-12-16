@@ -28,7 +28,6 @@ export const articleSchema = articleSummarySchema.extend({
   modified: z.string(),
   seo: seoSchema,
   html: z.string(),
-  embed: z.enum(["zip-landing"]).optional(),
 });
 
 export const storeSchema = z.object({

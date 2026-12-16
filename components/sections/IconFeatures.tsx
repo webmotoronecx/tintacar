@@ -59,6 +59,16 @@ export function IconFeatures({
             </li>
           ))}
         </ul>
+      ) : variant === "stacked" ? (
+        <ul className={cn("grid gap-y-12", COLUMNS[columns])}>
+          {items.map((item) => (
+            <li key={item.title} className="flex flex-col items-center px-4 text-center">
+              <Image src={item.icon} alt="" width={48} height={48} className="h-12 w-auto" />
+              <p className="mt-5 font-heading text-[18px] font-bold">{item.title}</p>
+              {item.text && <p className="mt-2 leading-[1.8] whitespace-pre-line">{item.text}</p>}
+            </li>
+          ))}
+        </ul>
       ) : (
         <ul className={cn("mx-auto grid max-w-[1000px] gap-8", COLUMNS[columns])}>
           {items.map((item) => (

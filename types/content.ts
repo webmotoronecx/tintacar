@@ -22,14 +22,10 @@ export type ArticleSummary = {
   image?: ImageAsset;
 };
 
-/** Third-party widgets an article can render below its body */
-export type ArticleEmbed = "zip-landing";
-
 export type Article = ArticleSummary & {
   modified: string;
   seo: Seo;
   html: string;
-  embed?: ArticleEmbed;
 };
 
 export type StoreHours = {

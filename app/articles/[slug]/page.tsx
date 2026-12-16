@@ -3,11 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { categoryPath } from "@/components/articles/CategoryArchive";
 import { QuoteCtaBox } from "@/components/articles/QuoteCtaBox";
-import { ZipLandingWidget } from "@/components/articles/ZipLandingWidget";
+import { SectionRenderer } from "@/components/sections/SectionRenderer";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { RichText } from "@/components/ui/RichText";
 import { Section } from "@/components/ui/Section";
 import { siteConfig } from "@/config/site.config";
+import { articleLandings } from "@/content/article-landings";
 import { getArticle, getArticleCategory, getArticleSummaries } from "@/lib/articles";
 import { pageJsonLd } from "@/lib/structured-data";
 import { formatDate } from "@/lib/utils";
@@ -70,10 +71,26 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     ...(article.image ? { image: new URL(article.image.src, siteConfig.url).href } : {}),
   };
 
-  return (
-    <Section spacing="md">
+  const structuredData = (
+    <>
       <JsonLd data={jsonLd} />
       <JsonLd data={pageJsonLd(`/articles/${article.slug}/`, articleSeo(article), [...categories.slice(0, 1).map((c) => ({ name: c.name, path: categoryPath(c.slug) })), { name: article.title }])} />
+    </>
+  );
+
+  const landing = articleLandings[article.slug];
+  if (landing) {
+    return (
+      <>
+        {structuredData}
+        <SectionRenderer sections={landing} />
+      </>
+    );
+  }
+
+  return (
+    <Section spacing="md">
+      {structuredData}
       <h1 className="text-[28px] font-bold leading-tight text-heading md:text-[32px]">{article.title}</h1>
       <nav aria-label="Breadcrumb" className="mt-2 text-[13px]">
         <Link href="/" className="inline-block py-1 underline hover:text-brand">
@@ -105,7 +122,6 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       <div className="mt-8 grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0">
           <RichText html={article.html} className="leading-[1.8]" imageMaxWidth={840} />
-          {article.embed === "zip-landing" && <ZipLandingWidget />}
         </div>
         <aside className="lg:sticky lg:top-28 lg:self-start">
           <QuoteCtaBox primary={siteConfig.primaryCta} secondary={{ label: "Call 13TINT", href: siteConfig.phone.href }} />

@@ -27,6 +27,7 @@ import { StoreLocatorBlock } from "./StoreLocatorBlock";
 import { Testimonial } from "./Testimonial";
 import { TileGrid } from "./TileGrid";
 import { VideoEmbed } from "./VideoEmbed";
+import { ZipLanding } from "./ZipLanding";
 
 function renderSection(section: Section) {
   switch (section.type) {
@@ -82,6 +83,8 @@ function renderSection(section: Section) {
       return <Faq {...section} />;
     case "specsPanel":
       return <SpecsPanel {...section} />;
+    case "zipLanding":
+      return <ZipLanding {...section} />;
     case "group": {
       const { sections, ...group } = section;
       return (

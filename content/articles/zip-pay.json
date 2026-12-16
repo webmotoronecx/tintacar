@@ -24,6 +24,5 @@
     "title": "Zip - Own it Now, Pay Later - Tint a Car",
     "description": "We've partnered with Zip to give you the freedom to buy things for your car today. Learn about the interest free payment options then apply online today."
   },
-  "html": "<p><img alt=\"Zip - Own it now, pay later\" src=\"/images/articles/zip-pay-banner.png\" width=\"1920\" height=\"750\"></p>",
-  "embed": "zip-landing"
+  "html": "<p><img alt=\"Zip - Own it now, pay later\" src=\"/images/articles/zip-pay-banner.png\" width=\"1920\" height=\"750\"></p>"
 }

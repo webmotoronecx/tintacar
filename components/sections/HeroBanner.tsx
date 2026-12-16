@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
 const HEIGHTS = {
+  strip: "min-h-[265px] nav:min-h-[305px]",
   xs: "min-h-[240px] md:min-h-[430px]",
   sm: "min-h-[280px] md:min-h-[420px]",
   md: "min-h-[440px] md:min-h-[577px]",

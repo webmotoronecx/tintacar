@@ -42,7 +42,8 @@ export type HeroBannerSection = SectionBase & {
   hideTitle?: boolean;
   subtitle?: string;
   buttons?: Cta[];
-  minHeight?: "xs" | "sm" | "md" | "lg";
+  /** "strip" is a short band cropped from wider artwork, like the Zip Pay banner */
+  minHeight?: "strip" | "xs" | "sm" | "md" | "lg";
   contentPosition?: "center" | "bottom";
   overlay?: boolean;
 };
@@ -183,8 +184,8 @@ export type IconFeaturesSection = SectionBase & {
   highlightColor?: HighlightColor;
   divider?: boolean;
   dividerColor?: "brand" | "accent" | "llumar";
-  /** divided = vertical rules, circle = icons in rings, plain = icon and label only */
-  variant?: "divided" | "circle" | "plain";
+  /** divided = vertical rules, circle = icons in rings, plain = icon and label only, stacked = icon over a bold title and text */
+  variant?: "divided" | "circle" | "plain" | "stacked";
   columns?: 2 | 3 | 4 | 6;
   items: { icon: string; title: string; text?: string }[];
   button?: Cta;
@@ -254,6 +255,8 @@ export type MediaTextSection = SectionBase & {
   highlightColor?: HighlightColor;
   imageHref?: string;
   imagePosition?: "left" | "right";
+  /** "natural" keeps the image at its own width and gives the copy the rest of the row */
+  imageSize?: "fill" | "natural";
   eyebrow?: string;
   eyebrowColor?: HighlightColor;
   title?: string;
@@ -344,6 +347,11 @@ export type ProductShowcaseSection = SectionBase & {
   tiles?: { image: ImageAsset; title: string; subtitle?: string; text?: string }[];
 };
 
+/** Zip's hosted landing widget (calculator, how it works, what you need) */
+export type ZipLandingSection = SectionBase & {
+  type: "zipLanding";
+};
+
 /** Side-by-side comparison cards over a background image */
 export type CompareCardsSection = SectionBase & {
   type: "compareCards";
@@ -380,7 +388,8 @@ export type Section =
   | CompareCardsSection
   | GroupSection
   | FaqSection
-  | SpecsPanelSection;
+  | SpecsPanelSection
+  | ZipLandingSection;
 
 export type SectionType = Section["type"];
 
