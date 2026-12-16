@@ -12,6 +12,8 @@ type ZipLandingProps = Omit<ZipLandingSection, "type">;
 // Zip's hosted landing-page widget; set NEXT_PUBLIC_ZIP_MERCHANT_KEY to link it to the merchant account
 export function ZipLanding({ id, background, spacing = "none" }: ZipLandingProps) {
   const widgetRef = useRef<HTMLDivElement>(null);
+  // Zip's own fallback id: with no id at all its script waits 5 seconds before showing the widget
+  const merchant = process.env.NEXT_PUBLIC_ZIP_MERCHANT_KEY || "default";
 
   // Zip's script adds its iframe without a title, which screen readers need
   useEffect(() => {
@@ -25,14 +27,15 @@ export function ZipLanding({ id, background, spacing = "none" }: ZipLandingProps
   return (
     <Section id={id} background={background} spacing={spacing}>
       <Script src={ZIP_WIDGET_SRC} strategy="lazyOnload" />
+      {/* A screen of room up front, so the footer doesn't jump down when the widget loads */}
       <div
         ref={widgetRef}
         zm-asset="landingpage"
         zm-widget="inline"
         data-env="production"
         data-zm-region="au"
-        data-zm-merchant={process.env.NEXT_PUBLIC_ZIP_MERCHANT_KEY}
-        className="min-h-[200px]"
+        data-zm-merchant={merchant}
+        className="min-h-screen"
       />
     </Section>
   );

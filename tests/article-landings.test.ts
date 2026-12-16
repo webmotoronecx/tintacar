@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, test } from "vitest";
+import { describe, expect, onTestFinished, test, vi } from "vitest";
 import ArticlePage from "@/app/articles/[slug]/page";
 
 const renderArticle = async (slug: string) => renderToStaticMarkup(await ArticlePage({ params: Promise.resolve({ slug }) }));
@@ -23,6 +23,18 @@ describe("article landing pages", () => {
     expect(html).not.toContain('aria-label="Breadcrumb"');
     expect(html).toContain('<h1 class="sr-only">Zip Pay</h1>');
     expect(html).toContain('zm-asset="landingpage"');
+  });
+
+  // Without a merchant id Zip's script waits 5 seconds before it shows the widget
+  test("Zip's widget always gets a merchant id", async () => {
+    onTestFinished(() => {
+      vi.unstubAllEnvs();
+    });
+    vi.stubEnv("NEXT_PUBLIC_ZIP_MERCHANT_KEY", "");
+    expect(await renderArticle("zip-pay")).toContain('data-zm-merchant="default"');
+
+    vi.stubEnv("NEXT_PUBLIC_ZIP_MERCHANT_KEY", "merchant-key");
+    expect(await renderArticle("zip-pay")).toContain('data-zm-merchant="merchant-key"');
   });
 
   test("other articles keep the article template", async () => {
