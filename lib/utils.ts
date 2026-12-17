@@ -10,6 +10,14 @@ export function isExternalHref(href: string): boolean {
   return /^(https?:)?\/\//.test(href) || /^(mailto|tel):/.test(href);
 }
 
+/**
+ * True for paths served by another app on this domain (Multi-Zones, see next.config.ts): the instant quote at /quote.
+ * These need a plain <a> (a full page load); next/link would try to render them inside this site and hang.
+ */
+export function isOtherAppHref(href: string): boolean {
+  return /^\/quote(\/|\?|$)/.test(href);
+}
+
 export function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString("en-AU", {
     day: "numeric",

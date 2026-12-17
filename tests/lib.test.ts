@@ -2,9 +2,18 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import { distanceKm } from "@/lib/geo";
 import { getPageByPath, pageMetadata, pathToSegments } from "@/lib/pages";
 import { isRateLimited } from "@/lib/rate-limit";
-import { cn, formatDate, isExternalHref, stripHtml } from "@/lib/utils";
+import { cn, formatDate, isExternalHref, isOtherAppHref, stripHtml } from "@/lib/utils";
 
 describe("utils", () => {
+  test("isOtherAppHref spots the instant quote, which is another app behind /quote", () => {
+    expect(isOtherAppHref("/quote/?store=339")).toBe(true);
+    expect(isOtherAppHref("/quote/")).toBe(true);
+    expect(isOtherAppHref("/quote")).toBe(true);
+    expect(isOtherAppHref("/quote?store=1")).toBe(true);
+    expect(isOtherAppHref("/quick-quote/?store_id=339")).toBe(false);
+    expect(isOtherAppHref("/quotes-and-more/")).toBe(false);
+    expect(isOtherAppHref("https://tintacar.com.au/quote/")).toBe(false);
+  });
   test("isExternalHref treats web, tel and mailto links as external", () => {
     expect(isExternalHref("https://example.com")).toBe(true);
     expect(isExternalHref("//cdn.example.com/x.js")).toBe(true);

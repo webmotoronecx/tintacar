@@ -6,6 +6,7 @@ import { LocateFixed, MapPin, Phone, Search } from "lucide-react";
 import type { LatLng } from "@/lib/geo";
 import { ALL, DEFAULT_RADIUS_KM, filterStores, RADIUS_OPTIONS_KM } from "@/lib/locator";
 import { cn } from "@/lib/utils";
+import { SmartLink } from "@/components/ui/SmartLink";
 import { GoogleStoreMap, PlacesSearch } from "./GoogleStoreMap";
 
 export type LocatorStore = {
@@ -276,9 +277,9 @@ export function StoreLocator({ stores, brandName, region, categories, mapsApiKey
                 <Link href={store.pageHref} className="py-1 underline hover:text-brand">
                   Store information
                 </Link>
-                <Link href={store.enquireHref} className="py-1 underline hover:text-brand">
+                <SmartLink href={store.enquireHref} className="py-1 underline hover:text-brand">
                   Email
-                </Link>
+                </SmartLink>
                 <a href={store.directionsUrl} target="_blank" rel="noopener noreferrer" className="py-1 underline hover:text-brand">
                   Get directions
                 </a>

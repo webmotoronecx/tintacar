@@ -30,7 +30,13 @@ export function toQuickQuoteStore(store: Store): QuickQuoteStore {
   return { id: store.sparkId, name: store.name, street, suburb, postcode, state, phone: store.phone };
 }
 
+/**
+ * Where a store's "Enquire" button goes: the instant quote with this store picked once the quote is on the site
+ * (QUOTE_ORIGIN set, see next.config.ts), else the old Quick Quote form. sparkId is the live site's store id, which the
+ * quote also knows each store by.
+ */
 export function quickQuoteUrl(store: Store): string {
+  if (process.env.QUOTE_ORIGIN) return `/quote/?store=${store.sparkId}`;
   return `/quick-quote/?store_id=${store.sparkId}&id=${store.sparkId}`;
 }
 

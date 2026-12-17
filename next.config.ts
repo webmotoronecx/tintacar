@@ -14,6 +14,19 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self)" },
 ];
 
+// The instant quote is its own app (tintacar-quote-portal repo) shown at /quote through Multi-Zones rewrites: customers stay
+// on this domain. QUOTE_ORIGIN is the quote's Vercel address (no trailing slash); without it /quote isn't served.
+const QUOTE_ORIGIN = process.env.QUOTE_ORIGIN?.replace(/\/+$/, "");
+const quoteRewrites = QUOTE_ORIGIN
+  ? [
+      // trailingSlash is on here, so /quote arrives as /quote/; the quote app itself has no trailing slash
+      { source: "/quote/", destination: `${QUOTE_ORIGIN}/quote` },
+      { source: "/quote/:path*/", destination: `${QUOTE_ORIGIN}/quote/:path*` },
+      { source: "/quote/:path*", destination: `${QUOTE_ORIGIN}/quote/:path*` },
+      { source: "/quote-static/:path*", destination: `${QUOTE_ORIGIN}/quote-static/:path*` },
+    ]
+  : [];
+
 const nextConfig: NextConfig = {
   // Keep the same URL shape as the existing site (/page/)
   trailingSlash: true,
@@ -23,6 +36,11 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Once the instant quote is on (QUOTE_ORIGIN), old Quick Quote links with a store (Google profiles, bookmarks) open
+      // the quote at that store; the quote reads ?store_id= too
+      ...(QUOTE_ORIGIN
+        ? [{ source: "/quick-quote/", has: [{ type: "query" as const, key: "store_id" }], destination: "/quote/", permanent: false }]
+        : []),
       // As on live: the Quick Quote page needs a store, so without one it goes to the store finder
       {
         source: "/quick-quote/",
@@ -48,6 +66,8 @@ const nextConfig: NextConfig = {
       beforeFiles: [
         { source: "/", has: [{ type: "query", key: "s" }], destination: "/search/" },
         { source: "/page/:page(\\d+)/", has: [{ type: "query", key: "s" }], destination: "/search/?page=:page" },
+        // Before the [...slug] pages, so /quote never reaches the site's own catch-all route
+        ...quoteRewrites,
       ],
     };
   },
