@@ -1,27 +1,50 @@
+import { cache } from "react";
 import { z } from "zod";
 import storesData from "@/content/stores.json";
+import { siteConfig } from "@/config/site.config";
 import type { QuickQuoteStore } from "@/lib/quick-quote/types";
 import type { Store } from "@/types/content";
 import { storeSchema } from "./schemas";
+import { fetchStoreDirectory, mergeStores, type StoreList } from "./store-directory";
 
-let cache: Store[] | null = null;
+let bundled: Store[] | null = null;
 
-// Store repository; bundled JSON so serverless routes (e.g. the Quick Quote API) can read it
-export function getStores(): Store[] {
-  if (!cache) {
+/** The stores in content/stores.json: page wording, SEO and socials for every store, and the fallback list. */
+export function getBundledStores(): Store[] {
+  if (!bundled) {
     const result = z.array(storeSchema).safeParse(storesData);
     if (!result.success) throw new Error(`Invalid content in stores.json: ${result.error.message}`);
-    cache = result.data;
+    bundled = result.data;
   }
-  return cache;
+  return bundled;
 }
 
-export function getStoreBySlug(slug: string): Store | undefined {
-  return getStores().find((store) => store.slug === slug);
+/**
+ * Store list: facts from the franchise portal (address, phone, hours, services, open or closed; lib/store-directory.ts)
+ * over the page content in stores.json. If the portal can't be read, stores.json as it is.
+ */
+export const getStoreList = cache(async (): Promise<StoreList> => {
+  const rows = await fetchStoreDirectory();
+  if (!rows) return { open: getBundledStores(), closedSlugs: new Set() };
+  return mergeStores(getBundledStores(), rows, siteConfig.name);
+});
+
+/** Open stores, for the locator, sitemap and store pages. */
+export async function getStores(): Promise<Store[]> {
+  return (await getStoreList()).open;
 }
 
-export function getStoreBySparkId(sparkId: string): Store | undefined {
-  return getStores().find((store) => store.sparkId === sparkId);
+export async function getStoreBySlug(slug: string): Promise<Store | undefined> {
+  return (await getStores()).find((store) => store.slug === slug);
+}
+
+/** True when the portal has closed this store (its page then redirects to the store finder). */
+export async function isClosedStore(slug: string): Promise<boolean> {
+  return (await getStoreList()).closedSlugs.has(slug);
+}
+
+export async function getStoreBySparkId(sparkId: string): Promise<Store | undefined> {
+  return (await getStores()).find((store) => store.sparkId === sparkId);
 }
 
 // Browser-safe store details for the Quick Quote form (no inbox address)
@@ -36,7 +59,7 @@ export function toQuickQuoteStore(store: Store): QuickQuoteStore {
  * quote also knows each store by.
  */
 export function quickQuoteUrl(store: Store): string {
-  if (process.env.QUOTE_ORIGIN) return `/quote/?store=${store.sparkId}`;
+  if (process.env.QUOTE_ORIGIN) return `/quote/?store=${store.quoteId ?? store.sparkId}`;
   return `/quick-quote/?store_id=${store.sparkId}&id=${store.sparkId}`;
 }
 

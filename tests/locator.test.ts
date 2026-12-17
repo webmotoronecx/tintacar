@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { locatorCategories } from "@/config/store-locator";
 import { ALL, filterStores, storeCategories } from "@/lib/locator";
-import { getStores } from "@/lib/stores";
+import { getBundledStores as getStores } from "@/lib/stores";
 
 const melbourneCbd = { lat: -37.8136, lng: 144.9631 };
 const stores = [

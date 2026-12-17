@@ -10,8 +10,8 @@ import { directionsUrl, formatAddress, getStores, mapEmbedUrl, quickQuoteUrl } f
 type StoreLocatorBlockProps = Omit<StoreLocatorSection, "type">;
 
 // Server wrapper: prepares a slim store list for the client-side finder
-export function StoreLocatorBlock({ id, background, spacing = "md", title, hideTitle, intro, listTitle }: StoreLocatorBlockProps) {
-  const stores: LocatorStore[] = getStores().map((store) => {
+export async function StoreLocatorBlock({ id, background, spacing = "md", title, hideTitle, intro, listTitle }: StoreLocatorBlockProps) {
+  const stores: LocatorStore[] = (await getStores()).map((store) => {
     const addressLine = formatAddress(store);
     return {
       slug: store.slug,

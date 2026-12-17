@@ -7,7 +7,11 @@ import { siteConfig } from "@/config/site.config";
 import { categoryPageCount, getArticle, getArticleCategories, getArticleCategory, getArticleSummaries, getArticlesByGroup } from "@/lib/articles";
 import { getAllPages } from "@/lib/pages";
 import { getStoreReviews, storeReviewSlugs } from "@/lib/store-reviews";
-import { directionsUrl, formatAddress, getStoreBySlug, getStores, mapEmbedUrl } from "@/lib/stores";
+import { directionsUrl, formatAddress, getBundledStores, mapEmbedUrl } from "@/lib/stores";
+
+// stores.json as committed (the portal's live facts are tested in store-directory.test.ts)
+const getStores = getBundledStores;
+const getStoreBySlug = (slug: string) => getBundledStores().find((store) => store.slug === slug);
 import oldMediaUrls from "./fixtures/old-media-urls.json";
 
 const PUBLIC_DIR = path.join(process.cwd(), "public");

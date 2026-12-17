@@ -54,6 +54,8 @@ export type Store = {
   email: string;
   /** Spark store ID used in Quick Quote links and the referrals system */
   sparkId: string;
+  /** How the instant quote knows this store: the live store number, or the portal's id for stores added since */
+  quoteId?: string;
   lat?: number;
   lng?: number;
   hours: StoreHours[];

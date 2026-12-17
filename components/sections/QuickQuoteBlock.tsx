@@ -9,8 +9,8 @@ import { lowerFirst } from "@/lib/utils";
 type QuickQuoteBlockProps = Omit<QuickQuoteSection, "type">;
 
 // Server wrapper: hands the form a browser-safe store list (inbox emails stay server-side)
-export function QuickQuoteBlock({ id, background, spacing = "sm", formTitle, storeTitle, privacyHtml }: QuickQuoteBlockProps) {
-  const stores = getStores()
+export async function QuickQuoteBlock({ id, background, spacing = "sm", formTitle, storeTitle, privacyHtml }: QuickQuoteBlockProps) {
+  const stores = (await getStores())
     .map(toQuickQuoteStore)
     .sort((a, b) => a.name.localeCompare(b.name));
 

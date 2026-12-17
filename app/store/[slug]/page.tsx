@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { StoreDetails } from "@/components/stores/StoreDetails";
 import { StoreReviews } from "@/components/stores/StoreReviews";
 import { Section } from "@/components/ui/Section";
 import { siteConfig } from "@/config/site.config";
-import { formatAddress, getStoreBySlug, getStores, quickQuoteUrl } from "@/lib/stores";
+import { formatAddress, getStoreBySlug, getStores, isClosedStore, quickQuoteUrl } from "@/lib/stores";
 import type { Seo, Store } from "@/types/content";
 import { openingHoursSpecification } from "@/lib/opening-hours";
 import { getStoreReviews } from "@/lib/store-reviews";
@@ -16,10 +16,12 @@ type StorePageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export const dynamicParams = false;
+// Store facts come from the franchise portal (lib/store-directory.ts): pages are rebuilt hourly, or at once when the
+// portal saves a store. A store the portal adds later gets its page on first visit.
+export const dynamicParams = true;
 
-export function generateStaticParams() {
-  return getStores().map((store) => ({ slug: store.slug }));
+export async function generateStaticParams() {
+  return (await getStores()).map((store) => ({ slug: store.slug }));
 }
 
 const storeSeo = (store: Store): Seo => ({
@@ -32,7 +34,7 @@ const storeSeo = (store: Store): Seo => ({
 
 export async function generateMetadata({ params }: StorePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const store = getStoreBySlug(slug);
+  const store = await getStoreBySlug(slug);
   if (!store) return {};
 
   const seo = storeSeo(store);
@@ -72,8 +74,12 @@ function storeCrumbs(store: Store) {
 
 export default async function StorePage({ params }: StorePageProps) {
   const { slug } = await params;
-  const store = getStoreBySlug(slug);
-  if (!store) notFound();
+  const store = await getStoreBySlug(slug);
+  if (!store) {
+    // A store the portal has closed: send visitors to the store finder rather than a dead page
+    if (await isClosedStore(slug)) permanentRedirect("/contact-a-store/");
+    notFound();
+  }
   const reviews = getStoreReviews(store.slug);
 
   return (

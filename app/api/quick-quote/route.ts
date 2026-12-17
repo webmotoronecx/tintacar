@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
   if (captcha === "failed") return reply({ success: false, error: VERIFY_ERROR }, 400);
   if (captcha === "unavailable") console.warn("[quick-quote] reCAPTCHA could not be reached; continuing without it.");
 
-  const store = getStoreBySparkId(data.store);
+  const store = await getStoreBySparkId(data.store);
   if (!store) return reply({ success: false, error: "Please check the highlighted fields.", fieldErrors: { store: "Please choose a store" } }, 422);
 
   const mailer = createMailer();
