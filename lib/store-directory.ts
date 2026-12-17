@@ -30,6 +30,11 @@ export const directoryRowSchema = z.object({
   hours_notes: z.object(Object.fromEntries(WEEK.map((d) => [d, note]))).partial(),
   services: z.array(z.string()),
   active: z.boolean(),
+  // Migration 44 on (optional so an older database still parses): null = the website keeps its own value.
+  facebook_url: z.string().nullable().optional(),
+  instagram_url: z.string().nullable().optional(),
+  seo_title: z.string().nullable().optional(),
+  seo_description: z.string().nullable().optional(),
 });
 export type DirectoryRow = z.infer<typeof directoryRowSchema>;
 
@@ -120,6 +125,8 @@ export function toStore(row: DirectoryRow, page: Store | undefined, brand: strin
     lng: row.lng ?? base.lng,
     hours: toStoreHours(row.hours, row.hours_notes),
     services: toServiceGroups(row.services),
+    socials: { ...base.socials, ...(row.facebook_url ? { facebook: row.facebook_url } : {}), ...(row.instagram_url ? { instagram: row.instagram_url } : {}) },
+    seo: { title: row.seo_title || base.seo.title, description: row.seo_description || base.seo.description },
     quoteId: row.store_number ?? row.id,
   };
 }

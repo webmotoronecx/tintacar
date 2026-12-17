@@ -54,6 +54,8 @@ export type Store = {
   email: string;
   /** Spark store ID used in Quick Quote links and the referrals system */
   sparkId: string;
+  /** The national wording from the franchise portal, in place of descriptionHtml (lib/store-intro.ts) */
+  intro?: import("@/lib/store-intro").IntroBlock[];
   /** How the instant quote knows this store: the live store number, or the portal's id for stores added since */
   quoteId?: string;
   lat?: number;

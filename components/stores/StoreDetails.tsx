@@ -3,6 +3,7 @@ import type { Store } from "@/types/content";
 import { Button } from "@/components/ui/Button";
 import { RichText } from "@/components/ui/RichText";
 import { SocialIcons } from "@/components/ui/SocialIcon";
+import { StoreIntro } from "@/components/stores/StoreIntro";
 import { formatAddress, mapEmbedUrl } from "@/lib/stores";
 import type { SocialLink } from "@/types/site";
 
@@ -104,7 +105,8 @@ export function StoreDetails({ store, enquireHref, enquireLabel = "Enquire now",
 
       {children}
 
-      {store.descriptionHtml && <RichText html={store.descriptionHtml} className="mt-8 border-b border-line pb-10" />}
+      {store.intro?.length ? <StoreIntro blocks={store.intro} className="mt-8 border-b border-line pb-10" />
+        : store.descriptionHtml && <RichText html={store.descriptionHtml} className="mt-8 border-b border-line pb-10" />}
     </div>
   );
 }

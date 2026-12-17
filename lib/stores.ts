@@ -6,6 +6,7 @@ import type { QuickQuoteStore } from "@/lib/quick-quote/types";
 import type { Store } from "@/types/content";
 import { storeSchema } from "./schemas";
 import { fetchStoreDirectory, mergeStores, type StoreList } from "./store-directory";
+import { fetchStorePageIntro, introToBlocks } from "./store-intro";
 
 let bundled: Store[] | null = null;
 
@@ -24,10 +25,17 @@ export function getBundledStores(): Store[] {
  * over the page content in stores.json. If the portal can't be read, stores.json as it is.
  */
 export const getStoreList = cache(async (): Promise<StoreList> => {
-  const rows = await fetchStoreDirectory();
-  if (!rows) return { open: getBundledStores(), closedSlugs: new Set() };
-  return mergeStores(getBundledStores(), rows, siteConfig.name);
+  const [rows, intro] = await Promise.all([fetchStoreDirectory(), fetchStorePageIntro()]);
+  if (!rows) return { open: withIntro(getBundledStores(), intro), closedSlugs: new Set() };
+  const list = mergeStores(getBundledStores(), rows, siteConfig.name);
+  return { ...list, open: withIntro(list.open, intro) };
 });
+
+/** Head office's national page wording on every store, when the portal has one; else each page keeps its own. */
+export function withIntro(stores: Store[], intro: string | null): Store[] {
+  const blocks = intro ? introToBlocks(intro) : [];
+  return blocks.length ? stores.map((s) => ({ ...s, intro: blocks })) : stores;
+}
 
 /** Open stores, for the locator, sitemap and store pages. */
 export async function getStores(): Promise<Store[]> {

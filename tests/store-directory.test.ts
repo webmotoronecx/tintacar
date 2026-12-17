@@ -63,6 +63,15 @@ describe("mergeStores", () => {
     expect(store.email).toBe(fyshwick.email); // Quick Quote inbox stays as it is
     expect(store.quoteId).toBe("339");
   });
+  test("socials and SEO from the portal when set, else the page's own", () => {
+    const set = mergeStores(getBundledStores(), [row({ facebook_url: "https://www.facebook.com/new/", seo_title: "New title", seo_description: null })], "Tint a Car").open[0];
+    expect(set.socials.facebook).toBe("https://www.facebook.com/new/");
+    expect(set.socials.instagram).toBe(fyshwick.socials.instagram);
+    expect(set.seo).toEqual({ title: "New title", description: fyshwick.seo.description });
+    const unset = mergeStores(getBundledStores(), [row()], "Tint a Car").open[0];
+    expect(unset.socials).toEqual(fyshwick.socials);
+    expect(unset.seo).toEqual(fyshwick.seo);
+  });
   test("a closed store leaves the list and its page redirects", () => {
     const { open, closedSlugs } = mergeStores(getBundledStores(), [row({ active: false })], "Tint a Car");
     expect(open).toHaveLength(0);
