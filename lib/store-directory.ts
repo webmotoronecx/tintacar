@@ -36,6 +36,7 @@ export const directoryRowSchema = z.object({
   instagram_url: z.string().nullable().optional(),
   seo_title: z.string().nullable().optional(),
   seo_description: z.string().nullable().optional(),
+  google_place_id: z.string().nullable().optional(),
 });
 export type DirectoryRow = z.infer<typeof directoryRowSchema>;
 
@@ -135,6 +136,8 @@ export function toStore(row: DirectoryRow, page: Store | undefined, brand: strin
     socials: { facebook: portalLink(row.facebook_url, base.socials.facebook), instagram: portalLink(row.instagram_url, base.socials.instagram) },
     seo: { title: row.seo_title || base.seo.title, description: row.seo_description || base.seo.description },
     quoteId: row.store_number ?? row.id,
+    portalId: row.id,
+    googlePlaceId: row.google_place_id || base.googlePlaceId,
   };
 }
 

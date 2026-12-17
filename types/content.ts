@@ -58,6 +58,10 @@ export type Store = {
   intro?: import("@/lib/store-intro").IntroBlock[];
   /** How the instant quote knows this store: the live store number, or the portal's id for stores added since */
   quoteId?: string;
+  /** The store's id in the franchise portal (its synced Google reviews: lib/store-reviews.ts) */
+  portalId?: string;
+  /** Google Maps place id (from the portal), for the listing and write-a-review links */
+  googlePlaceId?: string;
   lat?: number;
   lng?: number;
   hours: StoreHours[];

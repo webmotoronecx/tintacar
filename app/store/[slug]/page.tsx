@@ -8,7 +8,7 @@ import { siteConfig } from "@/config/site.config";
 import { formatAddress, getStoreBySlug, getStores, isClosedStore, quickQuoteUrl } from "@/lib/stores";
 import type { Seo, Store } from "@/types/content";
 import { openingHoursSpecification } from "@/lib/opening-hours";
-import { getStoreReviews } from "@/lib/store-reviews";
+import { getStoreReviewsFor } from "@/lib/store-reviews";
 import { getPageByPath } from "@/lib/pages";
 import { pageJsonLd } from "@/lib/structured-data";
 
@@ -80,7 +80,7 @@ export default async function StorePage({ params }: StorePageProps) {
     if (await isClosedStore(slug)) permanentRedirect("/contact-a-store/");
     notFound();
   }
-  const reviews = getStoreReviews(store.slug);
+  const reviews = await getStoreReviewsFor(store);
 
   return (
     <>
