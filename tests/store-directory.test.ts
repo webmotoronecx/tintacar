@@ -72,6 +72,11 @@ describe("mergeStores", () => {
     expect(unset.socials).toEqual(fyshwick.socials);
     expect(unset.seo).toEqual(fyshwick.seo);
   });
+  test("a link the store cleared in the portal is hidden, not the website's old one", () => {
+    const store = mergeStores(getBundledStores(), [row({ facebook_url: "", instagram_url: null })], "Tint a Car").open[0];
+    expect(store.socials.facebook).toBeUndefined();
+    expect(store.socials.instagram).toBe(fyshwick.socials.instagram);
+  });
   test("a closed store leaves the list and its page redirects", () => {
     const { open, closedSlugs } = mergeStores(getBundledStores(), [row({ active: false })], "Tint a Car");
     expect(open).toHaveLength(0);

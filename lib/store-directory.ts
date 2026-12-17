@@ -30,7 +30,8 @@ export const directoryRowSchema = z.object({
   hours_notes: z.object(Object.fromEntries(WEEK.map((d) => [d, note]))).partial(),
   services: z.array(z.string()),
   active: z.boolean(),
-  // Migration 44 on (optional so an older database still parses): null = the website keeps its own value.
+  // Migration 44 on (optional so an older database still parses): null = the website keeps its own value;
+  // a social link of "" = the store has none.
   facebook_url: z.string().nullable().optional(),
   instagram_url: z.string().nullable().optional(),
   seo_title: z.string().nullable().optional(),
@@ -101,6 +102,12 @@ export function toServiceGroups(services: string[]): StoreServiceGroup[] {
   ];
 }
 
+/** The portal's link: "" = the store has none (hide it), null / missing = not set there (keep the website's own). */
+function portalLink(portal: string | null | undefined, own: string | undefined): string | undefined {
+  if (portal === null || portal === undefined) return own;
+  return portal || undefined;
+}
+
 const slugify = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /** A store as the website shows it: the portal's facts over the website's own page content (when it has any). */
@@ -125,7 +132,7 @@ export function toStore(row: DirectoryRow, page: Store | undefined, brand: strin
     lng: row.lng ?? base.lng,
     hours: toStoreHours(row.hours, row.hours_notes),
     services: toServiceGroups(row.services),
-    socials: { ...base.socials, ...(row.facebook_url ? { facebook: row.facebook_url } : {}), ...(row.instagram_url ? { instagram: row.instagram_url } : {}) },
+    socials: { facebook: portalLink(row.facebook_url, base.socials.facebook), instagram: portalLink(row.instagram_url, base.socials.instagram) },
     seo: { title: row.seo_title || base.seo.title, description: row.seo_description || base.seo.description },
     quoteId: row.store_number ?? row.id,
   };
