@@ -4,7 +4,7 @@ import { describe, expect, test } from "vitest";
 import { loadRedirects } from "@/config/redirects";
 import nextConfig from "@/next.config";
 import { siteConfig } from "@/config/site.config";
-import { categoryPageCount, getArticle, getArticleCategories, getArticleCategory, getArticleSummaries, getArticlesByGroup } from "@/lib/articles";
+import { categoryPageCount, getArticle, getArticleCategories, getArticleCategory, getArticlesByGroup, getBundledArticle, getBundledSummaries } from "@/lib/articles";
 import { getAllPages } from "@/lib/pages";
 import { getStoreReviews, storeReviewSlugs } from "@/lib/store-reviews";
 import { directionsUrl, formatAddress, getBundledStores, mapEmbedUrl } from "@/lib/stores";
@@ -34,7 +34,7 @@ function knownRoutes(): Set<string> {
     "/articles/",
     "/feed/",
     "/sitemap.xml",
-    ...getArticleSummaries().map((article) => `/articles/${article.slug}/`),
+    ...getBundledSummaries().map((article) => `/articles/${article.slug}/`),
     ...getStores().map((store) => `/store/${store.slug}/`),
   ]);
 }
@@ -46,7 +46,7 @@ function isPublicFile(urlPath: string): boolean {
 
 // Every HTML fragment rendered on the site: page sections plus article bodies
 function contentHtml(): string[] {
-  const articles = getArticleSummaries().map((summary) => getArticle(summary.slug)?.html ?? "");
+  const articles = getBundledSummaries().map((summary) => getBundledArticle(summary.slug)?.html ?? "");
   return [...collect(getAllPages(), "html"), ...articles];
 }
 
@@ -99,39 +99,39 @@ describe("page registry", () => {
 });
 
 describe("articles", () => {
-  const summaries = getArticleSummaries();
+  const summaries = getBundledSummaries();
 
   test("every listed article has a valid content file", () => {
     expect(summaries.length).toBeGreaterThan(0);
-    summaries.forEach((summary) => expect(getArticle(summary.slug), summary.slug).not.toBeNull());
+    summaries.forEach((summary) => expect(getBundledArticle(summary.slug), summary.slug).not.toBeNull());
   });
 
-  test("groups split the full list", () => {
-    expect(getArticlesByGroup("car").length + getArticlesByGroup("home").length).toBe(summaries.length);
+  test("groups split the full list", async () => {
+    expect((await getArticlesByGroup("car")).length + (await getArticlesByGroup("home")).length).toBe(summaries.length);
   });
 
   test("article bodies only reference local images that exist", () => {
     const missing = summaries.flatMap((summary) => {
-      const html = getArticle(summary.slug)?.html ?? "";
+      const html = getBundledArticle(summary.slug)?.html ?? "";
       return [...html.matchAll(/src="(\/[^"]+)"/g)].map((m) => m[1]).filter((src) => !fs.existsSync(path.join(PUBLIC_DIR, src)));
     });
     expect(missing).toEqual([]);
   });
 
-  test("every article category has a name and the live archive page count", () => {
-    const categories = getArticleCategories();
-    const unnamed = summaries.flatMap((article) => article.categories).filter((slug) => !getArticleCategory(slug));
+  test("every article category has a name and the live archive page count", async () => {
+    const categories = await getArticleCategories();
+    const unnamed = summaries.flatMap((article) => article.categories).filter((slug) => !categories.some((category) => category.slug === slug));
     expect(unnamed).toEqual([]);
     expect(categories).toHaveLength(13);
-    expect(getArticleCategory("home-window-tinting")?.count).toBe(132);
-    expect(categoryPageCount("home-window-tinting")).toBe(14);
-    expect(categoryPageCount("car-wraps")).toBe(1);
+    expect((await getArticleCategory("home-window-tinting"))?.count).toBe(132);
+    expect(await categoryPageCount("home-window-tinting")).toBe(14);
+    expect(await categoryPageCount("car-wraps")).toBe(1);
     expect(summaries).toHaveLength(234);
   });
 
-  test("rejects unsafe slugs", () => {
-    expect(getArticle("../stores")).toBeNull();
-    expect(getArticle("not-a-real-article")).toBeNull();
+  test("rejects unsafe slugs", async () => {
+    expect(await getArticle("../stores")).toBeNull();
+    expect(await getArticle("not-a-real-article")).toBeNull();
   });
 });
 
