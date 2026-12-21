@@ -1,3 +1,4 @@
+import { ENQUIRE_HREF } from "@/config/enquire";
 import type { PageData } from "@/types/sections";
 
 const FIND_A_STORE = { label: "Find a store", href: "/contact-a-store/", variant: "solid" } as const;
@@ -98,7 +99,7 @@ export const finevuDashcamsPage: PageData = {
         },
       ],
     },
-    { type: "ctaStrip", text: "Ready to find out more?", buttons: [{ label: "Enquire now", href: "/contact-a-store/" }] },
+    { type: "ctaStrip", text: "Ready to find out more?", buttons: [{ label: "Enquire now", href: ENQUIRE_HREF }] },
     {
       type: "note",
       text: "*Parking mode dependant on vehicle battery health and safety cut off thresholds. Parking mode will not operate at all times.",

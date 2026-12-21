@@ -1,3 +1,4 @@
+import { ENQUIRE_HREF } from "@/config/enquire";
 import type { PageData } from "@/types/sections";
 import { FIND_STORE, interestFreeSections, neanyTestimonial } from "./shared";
 
@@ -29,7 +30,7 @@ export const elitexSurfaceProtectionPage: PageData = {
       stack: true,
       buttons: [
         { ...FIND_STORE, variant: "solid", size: "sm" },
-        { label: "Enquire now", href: "/contact-a-store/", variant: "outline", size: "sm" },
+        { label: "Enquire now", href: ENQUIRE_HREF, variant: "outline", size: "sm" },
       ],
     },
     {
@@ -79,7 +80,7 @@ export const elitexSurfaceProtectionPage: PageData = {
       html: "<h3>SPECIAL OFFER</h3><h2>Ceramic Bundle!</h2><h3>Elite X Ceramic Surface Paint Protection + Any Car Tint*</h3><h3>Get the total bundle with</h3><h2>Elite X Exterior + Interior Protection!</h2><p>Contact your local store today to find out more.</p>",
       buttons: [
         { ...FIND_STORE, variant: "outline-white" },
-        { label: "Quick quote", href: "/contact-a-store/", variant: "white" },
+        { label: "Quick quote", href: ENQUIRE_HREF, variant: "white" },
       ],
     },
     { type: "note", text: "*Prices vary depending on tint selection & vehicle size, T&C’s apply ask in store for detail.", spacing: "sm" },

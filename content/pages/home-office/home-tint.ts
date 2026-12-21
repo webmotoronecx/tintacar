@@ -1,3 +1,4 @@
+import { ENQUIRE_HREF } from "@/config/enquire";
 import type { PageData } from "@/types/sections";
 
 export const homeTintPage: PageData = {
@@ -18,7 +19,7 @@ export const homeTintPage: PageData = {
       dividerColor: "brand",
       buttons: [
         { label: "Find your nearest store", href: "/contact-a-store/", variant: "solid" },
-        { label: "Quick quote", href: "/contact-a-store/", variant: "outline" },
+        { label: "Quick quote", href: ENQUIRE_HREF, variant: "outline" },
       ],
     },
     {

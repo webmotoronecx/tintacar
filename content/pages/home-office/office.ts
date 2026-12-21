@@ -1,3 +1,4 @@
+import { ENQUIRE_HREF } from "@/config/enquire";
 import type { MediaTextSection, PageData } from "@/types/sections";
 
 const findStore = { label: "Find your nearest store", href: "/contact-a-store/", variant: "outline" } as const;
@@ -25,7 +26,7 @@ export const officePage: PageData = {
       title: "Window Tint for Shops, Offices and Commercial Spaces",
       quote:
         "Window films can transform your office in both a creative and unique way plus help to increase privacy and comfort levels, improve safety and security and make a statement with clever use of decorative films.",
-      buttons: [{ label: "Enquire now", href: "/contact-a-store/", variant: "solid" }],
+      buttons: [{ label: "Enquire now", href: ENQUIRE_HREF, variant: "solid" }],
       image: { src: "/images/office/office-hero.png", alt: "Modern office with glass partitions", width: 650, height: 434 },
     },
     {
@@ -94,7 +95,7 @@ export const officePage: PageData = {
     {
       type: "ctaStrip",
       text: "Ready to get a quote?",
-      buttons: [{ label: "Enquire now", href: "/contact-a-store/", variant: "outline" }],
+      buttons: [{ label: "Enquire now", href: ENQUIRE_HREF, variant: "outline" }],
       link: { label: "CALL 13 TINT", href: "tel:138468" },
     },
     {

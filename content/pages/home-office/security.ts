@@ -1,3 +1,4 @@
+import { ENQUIRE_HREF } from "@/config/enquire";
 import type { PageData } from "@/types/sections";
 
 export const homeTintSecurityPage: PageData = {
@@ -12,7 +13,7 @@ export const homeTintSecurityPage: PageData = {
       quote: "“After my neighbours were broken into, I was concerned about the security of my home during the day.”",
       buttons: [
         { label: "Find your nearest store", href: "/contact-a-store/", variant: "outline-light" },
-        { label: "Enquire now", href: "/contact-a-store/", variant: "solid" },
+        { label: "Enquire now", href: ENQUIRE_HREF, variant: "solid" },
       ],
       image: { src: "/images/home-tint/security-hero.png", alt: "Meet Tracey", width: 650, height: 434 },
     },
@@ -56,7 +57,7 @@ export const homeTintSecurityPage: PageData = {
     {
       type: "ctaStrip",
       text: "Ready to get a quote?",
-      buttons: [{ label: "Enquire now", href: "/contact-a-store/", variant: "outline" }],
+      buttons: [{ label: "Enquire now", href: ENQUIRE_HREF, variant: "outline" }],
       link: { label: "CALL 13 TINT", href: "tel:138468" },
     },
     {

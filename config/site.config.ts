@@ -1,4 +1,5 @@
 import type { SiteConfig } from "@/types/site";
+import { ENQUIRE_HREF } from "./enquire";
 
 // Per-client settings: brand, contact details, navigation and footer
 export const siteConfig: SiteConfig = {
@@ -23,7 +24,7 @@ export const siteConfig: SiteConfig = {
     html: 'Get interest free with <a href="/articles/afterpay/">Afterpay</a> or <a href="/articles/zip-pay/">ZIP Pay</a>.&nbsp; Shop Now, Pay Later.',
   },
   primaryCta: { label: "Find your nearest store", href: "/contact-a-store/" },
-  quoteCta: { label: "Enquire now", href: "/contact-a-store/" },
+  quoteCta: { label: "Enquire now", href: ENQUIRE_HREF },
   nav: [
     {
       label: "Car",

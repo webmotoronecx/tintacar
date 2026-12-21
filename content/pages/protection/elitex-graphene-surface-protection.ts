@@ -1,3 +1,4 @@
+import { ENQUIRE_HREF } from "@/config/enquire";
 import type { PageData } from "@/types/sections";
 import { FIND_STORE, interestFreeSections, neanyTestimonial } from "./shared";
 
@@ -18,7 +19,7 @@ export const elitexGraphenePage: PageData = {
       image: { src: "/images/protection/elitex-graphene-banner.webp", alt: "Elite X +Graphene Infused Surface Protection", width: 1920, height: 750 },
       buttons: [
         { ...FIND_STORE, variant: "solid" },
-        { label: "Enquire now", href: "/contact-a-store/", variant: "outline-light" },
+        { label: "Enquire now", href: ENQUIRE_HREF, variant: "outline-light" },
       ],
     },
     {

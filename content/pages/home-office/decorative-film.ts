@@ -1,3 +1,4 @@
+import { ENQUIRE_HREF } from "@/config/enquire";
 import type { PageData } from "@/types/sections";
 
 export const homeTintDecorativeFilmPage: PageData = {
@@ -11,7 +12,7 @@ export const homeTintDecorativeFilmPage: PageData = {
       eyebrow: "MEET RICK & SUE.",
       quote: "“We wanted to put the final touches on our new house by adding a unique design to the bathroom.”",
       buttons: [
-        { label: "Enquire now", href: "/contact-a-store/", variant: "solid" },
+        { label: "Enquire now", href: ENQUIRE_HREF, variant: "solid" },
       ],
       image: { src: "/images/home-tint/decorative-film-hero.png", alt: "Meet Rick & Sue", width: 650, height: 434 },
     },
@@ -54,7 +55,7 @@ export const homeTintDecorativeFilmPage: PageData = {
     {
       type: "ctaStrip",
       text: "Ready to get a quote?",
-      buttons: [{ label: "Enquire now", href: "/contact-a-store/", variant: "outline" }],
+      buttons: [{ label: "Enquire now", href: ENQUIRE_HREF, variant: "outline" }],
       link: { label: "CALL 13 TINT", href: "tel:138468" },
     },
     {

@@ -1,3 +1,4 @@
+import { ENQUIRE_HREF } from "@/config/enquire";
 import type { AccordionSection, CtaStripSection, ImageBannerSection, PromoCardSection, TestimonialSection } from "@/types/sections";
 
 const IMG = "/images/car-window-tint";
@@ -15,7 +16,7 @@ export const productIcons = {
 
 export const quoteStrip: Omit<CtaStripSection, "type"> = {
   text: "Ready to get a quote?",
-  buttons: [{ label: "Enquire now", href: "/contact-a-store/", variant: "outline" }],
+  buttons: [{ label: "Enquire now", href: ENQUIRE_HREF, variant: "outline" }],
 };
 
 export const ceramicBundle: Omit<PromoCardSection, "type"> = {

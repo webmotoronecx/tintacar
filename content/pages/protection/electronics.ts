@@ -1,3 +1,4 @@
+import { ENQUIRE_HREF } from "@/config/enquire";
 import type { PageData } from "@/types/sections";
 
 const IMG = "/images/electronics";
@@ -23,7 +24,7 @@ export const electronicsPage: PageData = {
       title: "Never miss a moment on the road with a RoadView Dash Camera.",
       buttons: [
         { ...STORE, variant: "solid" },
-        { label: "Enquire now", href: "/quick-quote/", variant: "outline" },
+        { label: "Enquire now", href: ENQUIRE_HREF, variant: "outline" },
       ],
     },
     {

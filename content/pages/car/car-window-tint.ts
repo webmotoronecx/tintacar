@@ -1,3 +1,4 @@
+import { ENQUIRE_HREF } from "@/config/enquire";
 import type { PageData } from "@/types/sections";
 
 const IMG = "/images/car-window-tint";
@@ -21,7 +22,7 @@ export const carWindowTintPage: PageData = {
       subtitle: "From $295* (Shop Now, Pay Later with Afterpay or Zip Pay)",
       buttons: [
         { ...STORE, variant: "solid" },
-        { label: "Enquire now", href: "/contact-a-store/", variant: "outline" },
+        { label: "Enquire now", href: ENQUIRE_HREF, variant: "outline" },
       ],
     },
     {

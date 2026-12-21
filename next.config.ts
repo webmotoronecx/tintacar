@@ -31,6 +31,8 @@ const nextConfig: NextConfig = {
   // Keep the same URL shape as the existing site (/page/)
   trailingSlash: true,
   poweredByHeader: false,
+  // Enquiry buttons go to the quote only when it's served here (config/enquire.ts)
+  env: { NEXT_PUBLIC_QUOTE_ON: QUOTE_ORIGIN ? "1" : "" },
   images: {
     remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com" }],
   },
@@ -41,15 +43,15 @@ const nextConfig: NextConfig = {
       ...(QUOTE_ORIGIN
         ? [{ source: "/quick-quote/", has: [{ type: "query" as const, key: "store_id" }], destination: "/quote/", permanent: false }]
         : []),
-      // As on live: the Quick Quote page needs a store, so without one it goes to the store finder
+      // Without a store: the quote (which asks for one) once it's on, else the store finder as on live
       {
         source: "/quick-quote/",
         missing: [
           { type: "query", key: "id" },
           { type: "query", key: "store_id" },
         ],
-        destination: "/contact-a-store/",
-        statusCode: 301,
+        destination: QUOTE_ORIGIN ? "/quote/" : "/contact-a-store/",
+        statusCode: QUOTE_ORIGIN ? 307 : 301,
       },
       // WordPress archive URLs: page 1 lives at the category root, and author archives go to the article index
       { source: "/articles/category/:category/page/1/", destination: "/articles/category/:category/", statusCode: 301 },

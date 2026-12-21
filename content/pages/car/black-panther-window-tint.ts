@@ -1,3 +1,4 @@
+import { ENQUIRE_HREF } from "@/config/enquire";
 import type { PageData } from "@/types/sections";
 import { arpansaItem, buyNowPayLaterItem, lifetimeWarrantyItem, moneyBackItem, quoteStrip, sunroofCrossSell, warrantyNote } from "./shared";
 
@@ -42,7 +43,7 @@ export const blackPantherWindowTintPage: PageData = {
       divider: false,
       buttons: [
         { label: "Find your nearest store", href: STORE_PATH, variant: "outline-white", size: "sm" },
-        { label: "Enquire now", href: STORE_PATH, variant: "white", size: "sm" },
+        { label: "Enquire now", href: ENQUIRE_HREF, variant: "white", size: "sm" },
       ],
     },
     {

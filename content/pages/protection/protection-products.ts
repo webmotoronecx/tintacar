@@ -1,3 +1,4 @@
+import { ENQUIRE_HREF } from "@/config/enquire";
 import type { PageData } from "@/types/sections";
 import { FIND_STORE } from "./shared";
 
@@ -18,7 +19,7 @@ export const protectionProductsPage: PageData = {
       spacing: "sm",
       buttons: [
         { ...FIND_STORE, label: "Find your nearest store", variant: "solid" },
-        { label: "Enquire now", href: "/contact-a-store/", variant: "outline" },
+        { label: "Enquire now", href: ENQUIRE_HREF, variant: "outline" },
       ],
     },
     {

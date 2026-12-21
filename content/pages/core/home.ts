@@ -1,3 +1,4 @@
+import { ENQUIRE_HREF } from "@/config/enquire";
 import type { PageData } from "@/types/sections";
 import { googleReviews } from "@/content/reviews";
 
@@ -33,7 +34,7 @@ export const homePage: PageData = {
       spacing: "none",
       buttons: [
         { label: "Find your nearest store", href: "/contact-a-store/" },
-        { label: "Enquire now", href: "/contact-a-store/" },
+        { label: "Enquire now", href: ENQUIRE_HREF },
       ],
     },
     {

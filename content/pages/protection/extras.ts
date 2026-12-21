@@ -1,6 +1,7 @@
+import { ENQUIRE_HREF } from "@/config/enquire";
 import type { PageData } from "@/types/sections";
 
-const ENQUIRE = { label: "Enquire", href: "/contact-a-store/", variant: "outline" } as const;
+const ENQUIRE = { label: "Enquire", href: ENQUIRE_HREF, variant: "outline" } as const;
 
 export const extrasPage: PageData = {
   path: "/extras/",
@@ -16,7 +17,7 @@ export const extrasPage: PageData = {
       as: "h1",
       divider: false,
       spacing: "sm",
-      buttons: [{ label: "Make an enquiry", href: "/contact-a-store/", variant: "solid" }],
+      buttons: [{ label: "Make an enquiry", href: ENQUIRE_HREF, variant: "solid" }],
     },
     {
       type: "tileGrid",

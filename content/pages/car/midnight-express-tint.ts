@@ -1,3 +1,4 @@
+import { ENQUIRE_HREF } from "@/config/enquire";
 import type { PageData } from "@/types/sections";
 import { arpansaItem, lifetimeWarrantyItem, moneyBackItem, productIcons } from "./shared";
 
@@ -23,7 +24,7 @@ export const midnightExpressTintPage: PageData = {
       type: "featureSplit",
       title: "Killing the tint game with ==great looks & best value.==",
       highlightColor: "accent",
-      button: { label: "Enquire today", href: "/contact-a-store/" },
+      button: { label: "Enquire today", href: ENQUIRE_HREF },
       features: [
         { title: "Charcoal colour film", text: "get that glow-up on a budget." },
         { title: "Rejects 99% of UV", text: "because skin cancer isn’t cool." },

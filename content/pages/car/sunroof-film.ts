@@ -1,3 +1,4 @@
+import { ENQUIRE_HREF } from "@/config/enquire";
 import type { PageData } from "@/types/sections";
 import { buyNowPayLaterItem, hibaTestimonial, moneyBackItem, productIcons, warrantyNote } from "./shared";
 
@@ -16,7 +17,7 @@ export const sunroofFilmPage: PageData = {
       image: { src: "/images/car-window-tint/sunroof-hero-wordmark.jpg", alt: "Sunroof Protection Film", width: 2560, height: 834 },
       buttons: [
         { label: "Find your nearest store", href: "/contact-a-store/", variant: "solid" },
-        { label: "Enquire now", href: "/contact-a-store/", variant: "outline-light" },
+        { label: "Enquire now", href: ENQUIRE_HREF, variant: "outline-light" },
       ],
     },
     {
@@ -94,7 +95,7 @@ export const sunroofFilmPage: PageData = {
       image: { src: "/images/car-window-tint/sunroof-cta.jpg", alt: "", width: 2000, height: 760 },
       buttons: [
         { label: "Find your nearest store", href: "/contact-a-store/", variant: "solid" },
-        { label: "Enquire now", href: "/contact-a-store/", variant: "outline-light" },
+        { label: "Enquire now", href: ENQUIRE_HREF, variant: "outline-light" },
       ],
     },
     { type: "testimonial", ...hibaTestimonial },

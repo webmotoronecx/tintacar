@@ -1,3 +1,4 @@
+import { ENQUIRE_HREF } from "@/config/enquire";
 import type { PageData } from "@/types/sections";
 import { arpansaItem, buyNowPayLaterItem, lifetimeWarrantyItem, moneyBackItem, productIcons, protectAllGlassCrossSell, quoteStrip } from "./shared";
 
@@ -16,7 +17,7 @@ export const darkestLegalTintPage: PageData = {
       image: { src: "/images/car-window-tint/octane-hero.png", alt: "Octane - Darkest Legal Tint", width: 1920, height: 750 },
       buttons: [
         { label: "Find your nearest store", href: "/contact-a-store/", variant: "solid" },
-        { label: "Enquire now", href: "/contact-a-store/", variant: "outline-light" },
+        { label: "Enquire now", href: ENQUIRE_HREF, variant: "outline-light" },
       ],
     },
     {
