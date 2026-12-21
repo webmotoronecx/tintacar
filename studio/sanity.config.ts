@@ -5,8 +5,8 @@ import { article } from "./schemas/article";
 export default defineConfig({
   name: "default",
   title: "Tint a Car articles",
-  projectId: process.env.SANITY_STUDIO_PROJECT_ID ?? "",
-  dataset: process.env.SANITY_STUDIO_DATASET || "production",
+  projectId: "6wopm2jd",
+  dataset: "production",
   plugins: [structureTool()],
   schema: { types: [article] },
 });
