@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { defineCliConfig } from "sanity/cli";
 
-// The category list is shared with the site, so the dev server may read that one file from outside studio/.
+// Let the dev server read the shared category list
 const sharedFiles = [fileURLToPath(new URL(".", import.meta.url)), fileURLToPath(new URL("../content/article-categories.ts", import.meta.url))];
 
 export default defineCliConfig({

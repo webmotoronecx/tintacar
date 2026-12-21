@@ -21,7 +21,7 @@ const toSummary = ({ slug, title, excerpt, date, group, categories, image }: Art
   slug, title, excerpt, date, group, categories, ...(image ? { image } : {}),
 });
 
-// Every article: the copied ones plus those written in Sanity, where a Sanity article replaces a copied one with its slug
+// Copied articles plus Sanity ones; Sanity wins on the same slug
 export async function getArticleSummaries(): Promise<ArticleSummary[]> {
   const sanity = (await fetchSanityArticles()) ?? [];
   if (sanity.length === 0) return getBundledSummaries();

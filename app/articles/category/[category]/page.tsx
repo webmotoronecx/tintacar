@@ -6,7 +6,7 @@ type CategoryPageProps = {
   params: Promise<{ category: string }>;
 };
 
-// Sanity articles can add a category page after a deploy; CategoryArchive 404s anything unknown
+// Sanity articles can add category pages
 export const dynamicParams = true;
 
 export async function generateStaticParams() {

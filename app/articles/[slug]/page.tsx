@@ -18,7 +18,7 @@ type ArticlePageProps = {
   params: Promise<{ slug: string }>;
 };
 
-// Articles published in Sanity after a deploy render on first visit; unknown slugs 404
+// New Sanity articles render on first visit
 export const dynamicParams = true;
 
 export async function generateStaticParams() {

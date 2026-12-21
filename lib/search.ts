@@ -46,7 +46,7 @@ const articleEntry = (article: { slug: string; title: string; excerpt: string; d
 
 let index: IndexEntry[] | null = null;
 
-// Pages and the articles copied from WordPress, built once per server instance from the same content the pages render
+// Pages and copied articles, built once per server instance
 function getStaticIndex(): IndexEntry[] {
   if (index) return index;
   const pages = getAllPages()
@@ -64,8 +64,7 @@ function getStaticIndex(): IndexEntry[] {
   return index;
 }
 
-// Sanity articles come from the cached fetch on each search, so new ones show up without a restart. Search isn't cached,
-// so while Sanity can't be read it searches the copied articles rather than failing.
+// Sanity articles per search; copied articles only if Sanity is down
 async function getIndex(): Promise<IndexEntry[]> {
   const sanity = (await fetchSanityArticles().catch((error: unknown) => {
     console.warn(error instanceof Error ? error.message : error);
