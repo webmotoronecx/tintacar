@@ -3,7 +3,7 @@
 import { useEffect, useState, type FocusEvent, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { NavItem, NavLink } from "@/types/site";
 
@@ -16,10 +16,23 @@ function isActive(pathname: string, item: NavItem): boolean {
   return hrefs.some((href) => href !== "/" && pathname.startsWith(href));
 }
 
-function DropdownLink({ link }: { link: NavLink }) {
+// As on the live site, a gold chevron slides in on hover and nudges the label right.
+// In the mega menu the label stays white; in a plain dropdown it turns gold too.
+function DropdownLink({ link, keepLabelWhite = false }: { link: NavLink; keepLabelWhite?: boolean }) {
   return (
     <li className="border-b border-white/10 last:border-b-0">
-      <Link href={link.href} className="block px-1.5 py-3 text-[12px] uppercase leading-5 text-white transition-colors hover:text-brand">
+      <Link
+        href={link.href}
+        className={cn(
+          "group/link flex items-center py-3 text-[12px] uppercase leading-5 text-white transition-colors",
+          !keepLabelWhite && "hover:text-brand focus-visible:text-brand",
+        )}
+      >
+        <ChevronRight
+          aria-hidden="true"
+          strokeWidth={1.5}
+          className="-ml-2.5 h-4 w-4 shrink-0 text-brand opacity-0 transition-all duration-300 group-hover/link:ml-0 group-hover/link:opacity-100 group-focus-visible/link:ml-0 group-focus-visible/link:opacity-100 motion-reduce:transition-none"
+        />
         {link.label}
       </Link>
     </li>
@@ -95,7 +108,7 @@ export function DesktopNav({ items }: DesktopNavProps) {
                         )}
                         <ul>
                           {group.links.map((link) => (
-                            <DropdownLink key={link.href} link={link} />
+                            <DropdownLink key={link.href} link={link} keepLabelWhite />
                           ))}
                         </ul>
                       </div>
