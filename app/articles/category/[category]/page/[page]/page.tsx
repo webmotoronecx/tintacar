@@ -6,7 +6,7 @@ type CategoryPagedProps = {
   params: Promise<{ category: string; page: string }>;
 };
 
-// Sanity articles can add a category page after a deploy; CategoryArchive 404s anything unknown
+// Sanity articles can add category pages
 export const dynamicParams = true;
 
 // Page 1 lives at the archive root; /page/1/ redirects there as on live

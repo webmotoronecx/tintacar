@@ -95,7 +95,7 @@ describe("reading articles from Sanity", () => {
     await expect(fetchSanityArticles()).rejects.toThrow("Sanity not readable");
     await expect(getArticleSummaries()).rejects.toThrow("Sanity not readable");
     await expect(getArticle("car-window-uv-protection")).rejects.toThrow("Sanity not readable");
-    // Search isn't cached, so it searches the copied articles instead
+    // Search falls back to the copied articles
     expect((await searchSite("uv protection")).length).toBeGreaterThan(0);
   });
 
@@ -107,7 +107,7 @@ describe("reading articles from Sanity", () => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
     expect(await fetchSanityArticles()).toBeNull();
     expect(await getArticleSummaries()).toHaveLength(getBundledSummaries().length);
-    // Asked once; the rest of the build doesn't wait on it again
+    // Sanity is asked only once
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 

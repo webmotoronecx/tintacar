@@ -3,22 +3,17 @@ import { PHASE_PRODUCTION_BUILD } from "next/constants";
 import { z } from "zod";
 import type { Article } from "@/types/content";
 
-/*
- * Articles written in Sanity Studio (studio/ folder). They sit beside the articles copied from WordPress
- * (content/articles); one with the same slug replaces the copied one. Without SANITY_PROJECT_ID the site shows only
- * the copied articles.
- */
+// Articles written in Sanity Studio (studio/)
 
 export const ARTICLES_TAG = "articles";
 const API_VERSION = "2025-02-19";
 const TIMEOUT_MS = 5000;
 const SLUG = /^[a-z0-9-]+$/;
-// Body images: the article column is 840px wide, so the widest copy covers 2x screens
+// Body image widths for the 840px article column
 const IMAGE_WIDTHS = [640, 1080, 1680];
 
-// shortcut: one query returns every article with its body; split into a list query and a per-article query once
-// Sanity holds a few hundred articles (Next.js only caches fetch responses up to 2 MB).
-// A featured image whose file was removed keeps its alt text, so it's dropped here rather than failing the article.
+// shortcut: one query for all articles, split it past a few hundred (2 MB fetch cache limit)
+// Featured image only when it has a file (a removed one keeps its alt)
 const QUERY = `*[_type == "article" && defined(slug.current) && !(_id in path("drafts.**"))] | order(date desc) {
   "slug": slug.current, title, excerpt, date, group, categories, seoTitle, metaDescription, _updatedAt,
   "image": select(defined(featuredImage.asset) => featuredImage{ alt, "src": asset->url, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height }),
@@ -47,7 +42,7 @@ const sanityArticleSchema = z.object({
 });
 type SanityArticle = z.infer<typeof sanityArticleSchema>;
 
-/** A UTC time from Sanity as Sydney wall-clock time, the format the WordPress articles use (2024-10-16T16:21:39) */
+/** UTC time as Sydney wall-clock time, like the WordPress dates */
 export function toSydneyTime(iso: string): string {
   const parts = new Intl.DateTimeFormat("en-AU", {
     timeZone: "Australia/Sydney", hourCycle: "h23",
@@ -66,7 +61,7 @@ function bodyImage(value: unknown): string {
   return `<img src="${url(IMAGE_WIDTHS[1])}" srcset="${srcset}" sizes="(min-width: 840px) 840px, 100vw" width="${width}" height="${height}" alt="${escapeHTML(alt ?? "")}" loading="lazy" decoding="async">`;
 }
 
-/** Portable Text from the Studio as the same kind of HTML the copied articles hold. Text and links are escaped. */
+/** Studio body as escaped HTML, like the copied articles */
 export function bodyToHtml(body: SanityArticle["body"]): string {
   return toHTML(body ?? [], {
     components: {
@@ -99,12 +94,11 @@ export function toArticle(doc: SanityArticle): Article {
   };
 }
 
-// Set when Sanity fails during a build, so the rest of the build doesn't wait on it again for every page
+// Stops a build retrying Sanity for every page
 let unreadableDuringBuild = false;
 const isBuild = () => process.env.NEXT_PHASE === PHASE_PRODUCTION_BUILD;
 
-/** Published Studio articles, newest first, or null when Sanity isn't set up. Cached for an hour and refreshed at once
- *  when Sanity's webhook calls POST /api/revalidate/articles/. Throws when Sanity can't be read, except during a build. */
+/** Published Sanity articles, newest first; null when Sanity isn't set up */
 export async function fetchSanityArticles(): Promise<Article[] | null> {
   const projectId = process.env.SANITY_PROJECT_ID;
   if (!projectId || (unreadableDuringBuild && isBuild())) return null;
@@ -115,15 +109,14 @@ export async function fetchSanityArticles(): Promise<Article[] | null> {
     if (!res.ok) throw new Error(`status ${res.status}`);
     const json: unknown = await res.json();
     const result = z.object({ result: z.array(z.unknown()) }).parse(json).result;
-    // One bad document (say, a missing title) is skipped rather than hiding every article
+    // Skip a bad article instead of hiding them all
     return result.flatMap((doc) => {
       const parsed = sanityArticleSchema.safeParse(doc);
       if (!parsed.success) console.warn("[articles] skipped a Sanity article that failed validation:", parsed.error.issues[0]?.message);
       return parsed.success ? [toArticle(parsed.data)] : [];
     });
   } catch (error) {
-    // On the live site the error keeps the last good pages: Next.js goes on serving them and retries. A deploy
-    // shouldn't fail because Sanity is down, so a build carries on with the copied articles.
+    // Live site: throw so Next.js keeps the last good pages; build: use the copied articles
     if (!isBuild()) throw new Error("[articles] Sanity not readable", { cause: error });
     unreadableDuringBuild = true;
     console.warn("[articles] Sanity not readable, building with the copied articles only:", error instanceof Error ? error.message : "unknown");

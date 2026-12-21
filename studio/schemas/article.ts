@@ -1,7 +1,7 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { articleCategoryNames } from "../../content/article-categories";
 
-// Same rule as the site's URLs (lib/sanity-articles.ts); an article with any other slug is not shown.
+// Same slug rule as lib/sanity-articles.ts
 const SLUG = /^[a-z0-9-]+$/;
 const slugify = (input: string) =>
   input.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 96);
