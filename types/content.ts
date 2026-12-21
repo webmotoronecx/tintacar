@@ -62,6 +62,8 @@ export type Store = {
   portalId?: string;
   /** Google Maps place id (from the portal), for the listing and write-a-review links */
   googlePlaceId?: string;
+  /** Closed days from the portal (lib/store-closures.ts), shown above the opening hours */
+  closures?: import("@/lib/store-closures").StoreClosure[];
   lat?: number;
   lng?: number;
   hours: StoreHours[];

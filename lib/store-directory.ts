@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { closureSchema } from "./store-closures";
 import type { Store, StoreHours, StoreServiceGroup } from "@/types/content";
 
 /*
@@ -37,6 +38,8 @@ export const directoryRowSchema = z.object({
   seo_title: z.string().nullable().optional(),
   seo_description: z.string().nullable().optional(),
   google_place_id: z.string().nullable().optional(),
+  // Migration 47 on: closed days from yesterday for 60 days (own closures + public holidays).
+  closures: z.array(closureSchema).catch([]).optional(),
 });
 export type DirectoryRow = z.infer<typeof directoryRowSchema>;
 
@@ -138,6 +141,7 @@ export function toStore(row: DirectoryRow, page: Store | undefined, brand: strin
     quoteId: row.store_number ?? row.id,
     portalId: row.id,
     googlePlaceId: row.google_place_id || base.googlePlaceId,
+    closures: row.closures ?? [],
   };
 }
 

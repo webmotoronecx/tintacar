@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { closureNotice } from "@/lib/store-closures";
 import type { Store } from "@/types/content";
 import { Button } from "@/components/ui/Button";
 import { RichText } from "@/components/ui/RichText";
@@ -26,6 +27,8 @@ export function StoreDetails({ store, enquireHref, enquireLabel = "Enquire now",
     ...(store.socials.facebook ? [{ platform: "facebook" as const, href: store.socials.facebook }] : []),
     ...(store.socials.instagram ? [{ platform: "instagram" as const, href: store.socials.instagram }] : []),
   ];
+
+  const closure = closureNotice(store.closures ?? []);
 
   return (
     <div>
@@ -72,6 +75,11 @@ export function StoreDetails({ store, enquireHref, enquireLabel = "Enquire now",
           <h2 id="store-hours" className="text-[19px] font-bold text-brand">
             Business Hours:
           </h2>
+          {closure && (
+            <p role="note" className="mt-3 border-l-4 border-brand bg-mist px-3 py-2 font-bold">
+              {closure}
+            </p>
+          )}
           <ul className="mt-3 space-y-1">
             {store.hours.map((entry) => (
               <li key={entry.day}>
