@@ -18,10 +18,11 @@ type ArticlePageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export const dynamicParams = false;
+// Articles published in Sanity after a deploy render on first visit; unknown slugs 404
+export const dynamicParams = true;
 
-export function generateStaticParams() {
-  return getArticleSummaries().map((article) => ({ slug: article.slug }));
+export async function generateStaticParams() {
+  return (await getArticleSummaries()).map((article) => ({ slug: article.slug }));
 }
 
 // Articles without their own SEO title or description fall back to the title and excerpt
@@ -32,7 +33,7 @@ const articleSeo = (article: Article): Seo => ({
 
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const article = getArticle(slug);
+  const article = await getArticle(slug);
   if (!article) return {};
 
   const path = `/articles/${article.slug}/`;
@@ -55,10 +56,10 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
-  const article = getArticle(slug);
+  const article = await getArticle(slug);
   if (!article) notFound();
 
-  const categories = article.categories.map(getArticleCategory).filter((category) => category !== undefined);
+  const categories = (await Promise.all(article.categories.map(getArticleCategory))).filter((category) => category !== undefined);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
