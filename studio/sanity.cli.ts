@@ -7,5 +7,6 @@ const sharedFiles = [fileURLToPath(new URL(".", import.meta.url)), fileURLToPath
 export default defineCliConfig({
   api: { projectId: "6wopm2jd", dataset: "production" },
   studioHost: "tintacar",
+  deployment: { appId: "cxm0hph2f5nlz0bknvbc2ria" },
   vite: (config) => ({ ...config, server: { ...config.server, fs: { ...config.server?.fs, allow: sharedFiles } } }),
 });
