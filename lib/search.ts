@@ -64,9 +64,13 @@ function getStaticIndex(): IndexEntry[] {
   return index;
 }
 
-// Sanity articles come from the cached fetch on each search, so new ones show up without a restart
+// Sanity articles come from the cached fetch on each search, so new ones show up without a restart. Search isn't cached,
+// so while Sanity can't be read it searches the copied articles rather than failing.
 async function getIndex(): Promise<IndexEntry[]> {
-  const sanity = (await fetchSanityArticles()) ?? [];
+  const sanity = (await fetchSanityArticles().catch((error: unknown) => {
+    console.warn(error instanceof Error ? error.message : error);
+    return null;
+  })) ?? [];
   const replaced = new Set(sanity.map((article) => `/articles/${article.slug}/`));
   return [...getStaticIndex().filter((entry) => !replaced.has(entry.href)), ...sanity.map(articleEntry)];
 }

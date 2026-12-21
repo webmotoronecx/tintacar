@@ -1,4 +1,5 @@
 import { escapeHTML, toHTML, uriLooksSafe } from "@portabletext/to-html";
+import { PHASE_PRODUCTION_BUILD } from "next/constants";
 import { z } from "zod";
 import type { Article } from "@/types/content";
 
@@ -98,11 +99,15 @@ export function toArticle(doc: SanityArticle): Article {
   };
 }
 
-/** Published Studio articles, newest first, or null when Sanity isn't set up or can't be read. Cached for an hour and
- *  refreshed at once when Sanity's webhook calls POST /api/revalidate/articles/. */
+// Set when Sanity fails during a build, so the rest of the build doesn't wait on it again for every page
+let unreadableDuringBuild = false;
+const isBuild = () => process.env.NEXT_PHASE === PHASE_PRODUCTION_BUILD;
+
+/** Published Studio articles, newest first, or null when Sanity isn't set up. Cached for an hour and refreshed at once
+ *  when Sanity's webhook calls POST /api/revalidate/articles/. Throws when Sanity can't be read, except during a build. */
 export async function fetchSanityArticles(): Promise<Article[] | null> {
   const projectId = process.env.SANITY_PROJECT_ID;
-  if (!projectId) return null;
+  if (!projectId || (unreadableDuringBuild && isBuild())) return null;
   const dataset = process.env.SANITY_DATASET || "production";
   try {
     const url = `https://${projectId}.api.sanity.io/v${API_VERSION}/data/query/${dataset}?query=${encodeURIComponent(QUERY)}`;
@@ -117,7 +122,11 @@ export async function fetchSanityArticles(): Promise<Article[] | null> {
       return parsed.success ? [toArticle(parsed.data)] : [];
     });
   } catch (error) {
-    console.warn("[articles] Sanity not readable, showing the copied articles only:", error instanceof Error ? error.message : "unknown");
+    // On the live site the error keeps the last good pages: Next.js goes on serving them and retries. A deploy
+    // shouldn't fail because Sanity is down, so a build carries on with the copied articles.
+    if (!isBuild()) throw new Error("[articles] Sanity not readable", { cause: error });
+    unreadableDuringBuild = true;
+    console.warn("[articles] Sanity not readable, building with the copied articles only:", error instanceof Error ? error.message : "unknown");
     return null;
   }
 }

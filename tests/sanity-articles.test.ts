@@ -88,12 +88,27 @@ describe("reading articles from Sanity", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  test("an unreachable Sanity falls back to the copied articles", async () => {
+  test("an unreachable Sanity fails the page on the live site, so Next.js keeps the last good one", async () => {
     vi.stubEnv("SANITY_PROJECT_ID", "abc123");
     vi.stubGlobal("fetch", vi.fn(async () => new Response("down", { status: 503 })));
     vi.spyOn(console, "warn").mockImplementation(() => {});
+    await expect(fetchSanityArticles()).rejects.toThrow("Sanity not readable");
+    await expect(getArticleSummaries()).rejects.toThrow("Sanity not readable");
+    await expect(getArticle("car-window-uv-protection")).rejects.toThrow("Sanity not readable");
+    // Search isn't cached, so it searches the copied articles instead
+    expect((await searchSite("uv protection")).length).toBeGreaterThan(0);
+  });
+
+  test("an unreachable Sanity doesn't fail a build", async () => {
+    vi.stubEnv("SANITY_PROJECT_ID", "abc123");
+    vi.stubEnv("NEXT_PHASE", "phase-production-build");
+    const fetchMock = vi.fn(async () => new Response("down", { status: 503 }));
+    vi.stubGlobal("fetch", fetchMock);
+    vi.spyOn(console, "warn").mockImplementation(() => {});
     expect(await fetchSanityArticles()).toBeNull();
     expect(await getArticleSummaries()).toHaveLength(getBundledSummaries().length);
+    // Asked once; the rest of the build doesn't wait on it again
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   test("new articles join the list, page, search and category counts; a bad document is skipped", async () => {
@@ -129,7 +144,7 @@ describe("POST /api/revalidate/articles/", () => {
   test("refreshes the articles with the shared secret", async () => {
     vi.stubEnv("SANITY_REVALIDATE_SECRET", "s3cret-value-1234");
     expect((await call("Bearer s3cret-value-1234")).status).toBe(200);
-    expect(revalidateTag).toHaveBeenCalledWith("articles", { expire: 0 });
+    expect(revalidateTag).toHaveBeenCalledWith("articles", "max");
   });
   test("refuses without it, or when none is set", async () => {
     vi.stubEnv("SANITY_REVALIDATE_SECRET", "s3cret-value-1234");
