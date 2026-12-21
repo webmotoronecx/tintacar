@@ -3,7 +3,7 @@ import { GET } from "@/app/feed/route";
 
 describe("RSS feed", () => {
   test("lists the 10 newest articles with the same publish times as the WordPress feed", async () => {
-    const response = await GET();
+    const response = GET();
     expect(response.headers.get("content-type")).toBe("application/rss+xml; charset=utf-8");
 
     const xml = await response.text();

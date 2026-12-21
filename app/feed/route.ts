@@ -20,8 +20,8 @@ function rssDate(local: string): string {
   return new Date(`${local}${offset || "Z"}`).toUTCString();
 }
 
-export async function GET(): Promise<Response> {
-  const articles = [...(await getArticleSummaries())].sort((a, b) => b.date.localeCompare(a.date)).slice(0, FEED_SIZE);
+export function GET(): Response {
+  const articles = [...getArticleSummaries()].sort((a, b) => b.date.localeCompare(a.date)).slice(0, FEED_SIZE);
   const items = articles.map((article) => {
     const url = `${siteConfig.url}/articles/${article.slug}/`;
     const categories = article.categories.map((slug) => `<category>${escapeXml(articleCategoryNames[slug] ?? slug)}</category>`).join("");

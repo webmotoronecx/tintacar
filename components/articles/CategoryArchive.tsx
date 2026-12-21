@@ -16,8 +16,8 @@ const categorySeo = (name: string, page: number): Seo => ({
 });
 
 // Same title and robots as the live archive (noindex; later pages also nofollow)
-export async function categoryMetadata(slug: string, page: number): Promise<Metadata> {
-  const category = await getArticleCategory(slug);
+export function categoryMetadata(slug: string, page: number): Metadata {
+  const category = getArticleCategory(slug);
   if (!category) return {};
   const seo = categorySeo(category.name, page);
   return {
@@ -29,11 +29,11 @@ export async function categoryMetadata(slug: string, page: number): Promise<Meta
 }
 
 // One page of a category archive, newest first
-export async function CategoryArchive({ slug, page }: { slug: string; page: number }) {
-  const category = await getArticleCategory(slug);
-  const pageCount = await categoryPageCount(slug);
-  if (!category || !Number.isInteger(page) || page < 1 || page > pageCount) notFound();
-  const articles = (await getArticlesByCategory(slug)).slice((page - 1) * ARTICLES_PER_PAGE, page * ARTICLES_PER_PAGE);
+export function CategoryArchive({ slug, page }: { slug: string; page: number }) {
+  const category = getArticleCategory(slug);
+  const pageCount = categoryPageCount(slug);
+  if (!category || page < 1 || page > pageCount) notFound();
+  const articles = getArticlesByCategory(slug).slice((page - 1) * ARTICLES_PER_PAGE, page * ARTICLES_PER_PAGE);
 
   return (
     <Section spacing="md">

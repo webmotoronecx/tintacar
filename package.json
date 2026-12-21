@@ -12,7 +12,6 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "@portabletext/to-html": "6.0.0",
     "botid": "1.5.13",
     "clsx": "^2.1.1",
     "lucide-react": "^1.74.0",
