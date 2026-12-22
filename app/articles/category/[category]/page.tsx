@@ -6,10 +6,11 @@ type CategoryPageProps = {
   params: Promise<{ category: string }>;
 };
 
-export const dynamicParams = false;
+// Sanity articles can add category pages
+export const dynamicParams = true;
 
-export function generateStaticParams() {
-  return getArticleCategories().map((category) => ({ category: category.slug }));
+export async function generateStaticParams() {
+  return (await getArticleCategories()).map((category) => ({ category: category.slug }));
 }
 
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
