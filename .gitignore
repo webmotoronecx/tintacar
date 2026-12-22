@@ -37,3 +37,19 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# sanity studio (separate app in studio/)
+/studio/node_modules
+/studio/dist
+/studio/.sanity
+
+# local tool and AI-agent working files
+.superpowers/
+.claude/settings.local.json
+*.log
+/playwright-report/
+/test-results/
+
+# stray screenshots at the repo root (images belong in public/)
+/*.png
+/*.jpg
