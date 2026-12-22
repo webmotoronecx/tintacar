@@ -1,10 +1,13 @@
 import type { MetadataRoute } from "next";
+import { connection } from "next/server";
 import { siteConfig } from "@/config/site.config";
 import { getArticleSummaries } from "@/lib/articles";
 import { getAllPages } from "@/lib/pages";
 import { getStores } from "@/lib/stores";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // Built per request so new Sanity articles show up; a prerendered sitemap is a fixed file on Vercel
+  await connection();
   const [stores, articles] = await Promise.all([getStores(), getArticleSummaries()]);
   const url = (path: string) => `${siteConfig.url}${path}`;
 
