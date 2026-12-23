@@ -1,0 +1,32 @@
+# Dependency updates. Security fixes open straight away; other updates weekly.
+# Packages that must move together are grouped so one PR changes them all.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Australia/Melbourne
+    open-pull-requests-limit: 5
+    groups:
+      next:
+        applies-to: version-updates
+        patterns: ["next", "eslint-config-next", "@next/*"]
+      react:
+        applies-to: version-updates
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
+      minor-and-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+      next-security:
+        applies-to: security-updates
+        patterns: ["next", "eslint-config-next", "@next/*"]
+      react-security:
+        applies-to: security-updates
+        patterns: ["react", "react-dom"]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
