@@ -6,15 +6,12 @@ type CategoryPagedProps = {
   params: Promise<{ category: string; page: string }>;
 };
 
-// Sanity articles can add category pages
-export const dynamicParams = true;
+export const dynamicParams = false;
 
 // Page 1 lives at the archive root; /page/1/ redirects there as on live
-export async function generateStaticParams() {
-  const categories = await getArticleCategories();
-  const counts = await Promise.all(categories.map((category) => categoryPageCount(category.slug)));
-  return categories.flatMap((category, index) =>
-    Array.from({ length: counts[index] - 1 }, (_, i) => ({ category: category.slug, page: String(i + 2) })),
+export function generateStaticParams() {
+  return getArticleCategories().flatMap((category) =>
+    Array.from({ length: categoryPageCount(category.slug) - 1 }, (_, i) => ({ category: category.slug, page: String(i + 2) })),
   );
 }
 

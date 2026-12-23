@@ -1,6 +1,5 @@
-import { getBundledArticle, getBundledSummaries } from "./articles";
+import { getArticle, getArticleSummaries } from "./articles";
 import { getAllPages } from "./pages";
-import { fetchSanityArticles } from "./sanity-articles";
 import { stripHtml } from "./utils";
 
 export type SearchResult = {
@@ -34,20 +33,10 @@ function sectionText(value: unknown): string[] {
   return Object.entries(value).flatMap(([key, child]) => (TEXT_KEYS.has(key) ? textOf(child) : sectionText(child)));
 }
 
-const articleEntry = (article: { slug: string; title: string; excerpt: string; date: string; html: string }): IndexEntry => ({
-  title: article.title,
-  href: `/articles/${article.slug}/`,
-  excerpt: article.excerpt,
-  kind: "Article",
-  date: article.date,
-  titleText: article.title.toLowerCase(),
-  bodyText: `${article.excerpt} ${stripHtml(article.html)}`.toLowerCase(),
-});
-
 let index: IndexEntry[] | null = null;
 
-// Pages and copied articles, built once per server instance
-function getStaticIndex(): IndexEntry[] {
+// Built once per server instance from the same content the pages render
+function getIndex(): IndexEntry[] {
   if (index) return index;
   const pages = getAllPages()
     .filter((page) => !page.excludeFromSitemap)
@@ -59,19 +48,17 @@ function getStaticIndex(): IndexEntry[] {
       titleText: page.title.toLowerCase(),
       bodyText: [page.seo.description, ...sectionText(page.sections)].join(" ").toLowerCase(),
     }));
-  const articles = getBundledSummaries().map((summary) => articleEntry({ ...summary, html: getBundledArticle(summary.slug)?.html ?? "" }));
+  const articles = getArticleSummaries().map((summary): IndexEntry => ({
+    title: summary.title,
+    href: `/articles/${summary.slug}/`,
+    excerpt: summary.excerpt,
+    kind: "Article",
+    date: summary.date,
+    titleText: summary.title.toLowerCase(),
+    bodyText: `${summary.excerpt} ${stripHtml(getArticle(summary.slug)?.html ?? "")}`.toLowerCase(),
+  }));
   index = [...pages, ...articles];
   return index;
-}
-
-// Sanity articles per search; copied articles only if Sanity is down
-async function getIndex(): Promise<IndexEntry[]> {
-  const sanity = (await fetchSanityArticles().catch((error: unknown) => {
-    console.warn(error instanceof Error ? error.message : error);
-    return null;
-  })) ?? [];
-  const replaced = new Set(sanity.map((article) => `/articles/${article.slug}/`));
-  return [...getStaticIndex().filter((entry) => !replaced.has(entry.href)), ...sanity.map(articleEntry)];
 }
 
 // Every word must appear; title matches rank first, like WordPress search
@@ -87,12 +74,12 @@ function score(entry: IndexEntry, phrase: string, words: string[]): number {
   );
 }
 
-export async function searchSite(query: string): Promise<SearchResult[]> {
+export function searchSite(query: string): SearchResult[] {
   const phrase = query.toLowerCase().replace(/\s+/g, " ").trim().slice(0, MAX_QUERY_LENGTH);
   const words = [...new Set(phrase.split(" ").filter(Boolean))];
   if (words.length === 0) return [];
 
-  return (await getIndex())
+  return getIndex()
     .map((entry) => ({ entry, rank: score(entry, phrase, words) }))
     .filter(({ rank }) => rank > 0)
     // Ties: pages first (no date), then the newest articles

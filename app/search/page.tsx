@@ -30,7 +30,7 @@ export async function generateMetadata({ searchParams }: SearchPageProps): Promi
 export default async function SearchPage({ searchParams }: SearchPageProps) {
   const params = await searchParams;
   const query = readQuery(params.s);
-  const results = query ? await searchSite(query) : [];
+  const results = query ? searchSite(query) : [];
   const pageCount = Math.max(1, Math.ceil(results.length / RESULTS_PER_PAGE));
   const page = Number(first(params.page) || 1);
   if (!Number.isInteger(page) || page < 1 || page > pageCount) notFound();

@@ -15,8 +15,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/articles/" },
 };
 
-export default async function ArticlesPage() {
-  const groups = await Promise.all(articlesIndex.groups.map(async (item) => ({ ...item, articles: await getArticlesByGroup(item.group) })));
+export default function ArticlesPage() {
   return (
     <>
       <JsonLd data={pageJsonLd("/articles/", articlesIndex.seo, [{ name: articlesIndex.title }])} />
@@ -25,13 +24,13 @@ export default async function ArticlesPage() {
         <p className="mt-4 leading-6">{articlesIndex.intro}</p>
       </Section>
 
-      {groups.map(({ group, title, banner, bannerHref, articles }) => (
+      {articlesIndex.groups.map(({ group, title, banner, bannerHref }) => (
         <Section key={group} spacing="sm" className="pb-14">
           <Link href={bannerHref} className="block hover:opacity-90">
             <Image src={banner.src} alt={banner.alt} width={banner.width} height={banner.height} sizes="(min-width: 1200px) 1170px, 100vw" className="h-auto w-full" />
           </Link>
           <SectionHeading title={title} className="mt-10 mb-12" />
-          <ArticleGrid articles={articles} />
+          <ArticleGrid articles={getArticlesByGroup(group)} />
         </Section>
       ))}
     </>
