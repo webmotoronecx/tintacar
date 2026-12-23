@@ -10,6 +10,11 @@ updates:
       time: "07:00"
       timezone: Australia/Melbourne
     open-pull-requests-limit: 5
+    ignore:
+      # eslint-config-next 16.5 only accepts typescript <6.1 (npm install fails
+      # with TS 7). Lift this when eslint-config-next widens its peer range.
+      - dependency-name: typescript
+        versions: [">=6.1.0"]
     groups:
       next:
         applies-to: version-updates
